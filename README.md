@@ -8,7 +8,7 @@
 
 I build backend systems and AI features that make it into production.
 
-I like making the pieces work together—backend services, data, and AI—so a feature works as one product.
+I like making the pieces work together—backend services, data, and AI : so a feature works as one product.
 
 ## Experience
 
