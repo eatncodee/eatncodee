@@ -1,9 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" font-family="Consolas, 'Courier New', monospace" font-size="17">
 <style>
 .bg{fill:#f6f8fa}.fg{fill:#24292f}.key{fill:#953800}.value{fill:#0a3069}.muted{fill:#c2cfde}.plus{fill:#1a7f37}.minus{fill:#cf222e}
 text,tspan{white-space:pre}
 </style>
-<rect class="bg" width="1120" height="600" rx="16"/>
+<rect class="bg" width="1120" height="600" rx="16" />
 <text x="24" y="30" class="fg" font-size="10">
 <tspan x="24" y="28">:i;;;:,..             ssX22A5333hh35253333h33532</tspan>
 <tspan x="24" y="41">:i;;::,,.     ,iiX2XX232riA2h3hhhhh33HGGGGGM335A</tspan>
@@ -67,7 +68,7 @@ text,tspan{white-space:pre}
 <text x="385" y="449"><tspan class="muted">. </tspan><tspan class="key">LinkedIn</tspan><tspan class="muted">: .............................................. </tspan><tspan class="value" x="1090" text-anchor="end">rudraksh05</tspan></text>
 <text x="385" y="467"><tspan class="muted">. </tspan><tspan class="key">LeetCode</tspan><tspan class="muted">: .............................................. </tspan><tspan class="value" x="1090" text-anchor="end">eat_n_code</tspan></text>
 <text x="385" y="500" class="fg" font-size="17">GitHub Stats  ─────────────────────────────────────────────────────────</text>
-<text x="385" y="522"><tspan class="muted">. </tspan><tspan class="key">Repos</tspan><tspan class="muted">: ......................... </tspan><tspan x="1090" text-anchor="end"><tspan class="value" id="repo_data">17</tspan><tspan class="muted"> {</tspan><tspan class="key">Contributed</tspan><tspan class="muted">: </tspan><tspan class="value" id="contrib_data">—</tspan><tspan class="muted">} | </tspan><tspan class="key">Stars</tspan><tspan class="muted">: </tspan><tspan class="value" id="star_data">19</tspan></tspan></text>
-<text x="385" y="546"><tspan class="muted">. </tspan><tspan class="key">Commits</tspan><tspan class="muted">: ...................................... </tspan><tspan x="1090" text-anchor="end"><tspan class="value" id="commit_data">—</tspan><tspan class="muted"> | </tspan><tspan class="key">Followers</tspan><tspan class="muted">: </tspan><tspan class="value" id="follower_data">8</tspan></tspan></text>
-<text x="385" y="570"><tspan class="muted">. </tspan><tspan class="key">Lines added</tspan><tspan class="muted">: .... </tspan><tspan x="1090" text-anchor="end"><tspan class="plus" id="loc_add">—</tspan><tspan class="muted"> | </tspan><tspan class="key">Deleted</tspan><tspan class="muted">: </tspan><tspan class="minus" id="loc_del">—</tspan><tspan class="muted"> | </tspan><tspan class="key">Net</tspan><tspan class="muted">: </tspan><tspan class="value" id="loc_data">—</tspan></tspan></text>
+<text x="385" y="522"><tspan class="muted">. </tspan><tspan class="key">Repos</tspan><tspan class="muted">: ......................... </tspan><tspan x="1090" text-anchor="end"><tspan class="value" id="repo_data">6</tspan><tspan class="muted"> {</tspan><tspan class="key">Contributed</tspan><tspan class="muted">: </tspan><tspan class="value" id="contrib_data">6</tspan><tspan class="muted">} | </tspan><tspan class="key">Stars</tspan><tspan class="muted">: </tspan><tspan class="value" id="star_data">3</tspan></tspan></text>
+<text x="385" y="546"><tspan class="muted">. </tspan><tspan class="key">Commits</tspan><tspan class="muted">: ...................................... </tspan><tspan x="1090" text-anchor="end"><tspan class="value" id="commit_data">128</tspan><tspan class="muted"> | </tspan><tspan class="key">Followers</tspan><tspan class="muted">: </tspan><tspan class="value" id="follower_data">8</tspan></tspan></text>
+<text x="385" y="570"><tspan class="muted">. </tspan><tspan class="key">Lines added</tspan><tspan class="muted">: .... </tspan><tspan x="1090" text-anchor="end"><tspan class="plus" id="loc_add">17,355</tspan><tspan class="muted"> | </tspan><tspan class="key">Deleted</tspan><tspan class="muted">: </tspan><tspan class="minus" id="loc_del">2,975</tspan><tspan class="muted"> | </tspan><tspan class="key">Net</tspan><tspan class="muted">: </tspan><tspan class="value" id="loc_data">14,380</tspan></tspan></text>
 </svg>

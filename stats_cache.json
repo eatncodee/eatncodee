@@ -1,1 +1,74 @@
-{}
+{
+  "Gyanxai/GyanX-partnership-app": {
+    "branch_commits": 55,
+    "branch_name": "main",
+    "counts": {
+      "additions": 0,
+      "commits": 0,
+      "deletions": 0
+    }
+  },
+  "Gyanxai/GyanX_privacy_policy": {
+    "branch_commits": 2,
+    "branch_name": "update/privacy-policy-disclosures",
+    "counts": {
+      "additions": 0,
+      "commits": 0,
+      "deletions": 0
+    }
+  },
+  "eatncodee/Personal_Companion": {
+    "branch_commits": 12,
+    "branch_name": "main",
+    "counts": {
+      "additions": 4563,
+      "commits": 12,
+      "deletions": 615
+    }
+  },
+  "eatncodee/Real-Time-Full-Duplex-Voice-RAG-Assistant": {
+    "branch_commits": 60,
+    "branch_name": "main",
+    "counts": {
+      "additions": 6849,
+      "commits": 60,
+      "deletions": 1891
+    }
+  },
+  "eatncodee/Real-Time-Task-Monitor": {
+    "branch_commits": 18,
+    "branch_name": "main",
+    "counts": {
+      "additions": 2120,
+      "commits": 18,
+      "deletions": 171
+    }
+  },
+  "eatncodee/Real-Time-Task-Monitor-with-RBAC": {
+    "branch_commits": 4,
+    "branch_name": "master",
+    "counts": {
+      "additions": 2157,
+      "commits": 4,
+      "deletions": 26
+    }
+  },
+  "eatncodee/eatncodee": {
+    "branch_commits": 18,
+    "branch_name": "main",
+    "counts": {
+      "additions": 760,
+      "commits": 18,
+      "deletions": 272
+    }
+  },
+  "eatncodee/neetcode-submissions": {
+    "branch_commits": 16,
+    "branch_name": "main",
+    "counts": {
+      "additions": 906,
+      "commits": 16,
+      "deletions": 0
+    }
+  }
+}
