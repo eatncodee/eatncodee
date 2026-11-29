@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" font-family="Consolas, 'Courier New', monospace" font-size="15">
+<style>
+.bg{fill:#161b22}.fg{fill:#c9d1d9}.key{fill:#ffa657}.value{fill:#a5d6ff}.muted{fill:#616e7f}.plus{fill:#3fb950}.minus{fill:#f85149}
+text,tspan{white-space:pre}
+</style>
+<rect class="bg" width="1120" height="640" rx="16"/>
+<text x="24" y="30" class="fg" font-size="10">
+<tspan x="24" y="28">:i;;;:,..             ssX22A5333hh35253333h33532</tspan>
+<tspan x="24" y="41">:i;;::,,.     ,iiX2XX232riA2h3hhhhh33HGGGGGM335A</tspan>
+<tspan x="24" y="54">:i;;ii,,,   ;5MGSSGS#SGMhX:i2hhhhMh5GGGGGGGSGh52</tspan>
+<tspan x="24" y="67">,:,:irs., .rHGS##S###SSSSS3r,XhMMMh3GSGHMhMHGM52</tspan>
+<tspan x="24" y="80">,,,...:.. ;hGS#9##########SGA,i5MM3hS#GHMMHGHM55</tspan>
+<tspan x="24" y="93">,..,,..  .sG##99999999######S5:.i23H#GMHHMGSSM52</tspan>
+<tspan x="24" y="106">,,::,,:: ,5##999999999#9#####GMs.,XGGHHHGHSSSh52</tspan>
+<tspan x="24" y="119"> ::ii::;.:h#999999999999#9###SGMAi;hHHMMMMS#Gh22</tspan>
+<tspan x="24" y="132">;;;;;;i;.:h#99999999999999####SSGHrXGHMHHS#ShX52</tspan>
+<tspan x="24" y="145">:i;;;i::,,A#9999999999##########SSMiAMHMH#SGAs52</tspan>
+<tspan x="24" y="158">irrss:,,:,iS99B99###SSGGGSS######SHrsMGGSSGM5522</tspan>
+<tspan x="24" y="171">rAs:AX3..,XG99SGHGGGHMMMMMMHGS###SS5AG###GGMh5AA</tspan>
+<tspan x="24" y="184">hS3A.,;.,,XS#33hhMMMMMMMhhhh3hG###S52G9##SG3h3A2</tspan>
+<tspan x="24" y="197">9GhXrs;:i:59hs53hhMhhhhhhh3355M###HX2h99#SM335AS</tspan>
+<tspan x="24" y="210">3Ai::AMMh5S9AA53hhhhhhh3333522hS#GhX2MSSHMMGhAXM</tspan>
+<tspan x="24" y="223">2Xii:,:;;;GSs233hhhhhh333335A23GGH5XHGHMhMMMGhA3</tspan>
+<tspan x="24" y="236">HMh35AXssiMMX53hhhhhhh333352XA3MMh2ASHHMMHMMGGHG</tspan>
+<tspan x="24" y="249">XAXXssri;:53X233hhhhhhh33552XA3hhh22GGMHMHGGHMMH</tspan>
+<tspan x="24" y="262">ssrri;;::,r5X23hhh333333552AXX2553X5HHHMMHHGSGMH</tspan>
+<tspan x="24" y="275">rrrrii;::,:XA3hhhh3hhhMhh32rissA25A3HMGHMHGHG#SG</tspan>
+<tspan x="24" y="288">rrriii;::,,5MGHMMhhMHGSSSSHA;;irA52MHGHGHHGGGG##</tspan>
+<tspan x="24" y="301">riiiii;::,2##9#GHMMHGGGHHMhhA:::r525MGGGGGGGGGGS</tspan>
+<tspan x="24" y="314">riiii;;::,AMGSSGMhhhMHHMMh322s,,i55iXGGSGSSSSSSG</tspan>
+<tspan x="24" y="327">iiiii;;::,ihGS##M33hMGSSGGMh5Ai.:232AHGGGSS#####</tspan>
+<tspan x="24" y="340">iiii;;:;:,rHS99#H3hhMGSG#SGHh5s.,X52sMGGGSS####9</tspan>
+<tspan x="24" y="353">iiiii;;;;:XhS##G333hMHGGGGMM3Ar:,s33sMSGGSSS###9</tspan>
+<tspan x="24" y="366">iiiii;;::;X5HGH32h553MMHHHM3X;i:,shMXMSSSSS####9</tspan>
+<tspan x="24" y="379">;iiii:rhAiX23h325h553hhhhh32Xri;;r3HXGSSSS####9B</tspan>
+<tspan x="24" y="392">#riis3H#GrA3hMM23h53MMhh3352AXi;iX3XrS#####999BB</tspan>
+<tspan x="24" y="405">Sri;G9SMMX2hMH32h3253MMh3552Asrir2hiX9####999BBB</tspan>
+<tspan x="24" y="418">A5AsS&amp;@B#X5hMHhhMhMM5MHMh522XssrA53sMB999999BBBB</tspan>
+<tspan x="24" y="431">G3A3#&amp;@@9X3MHGHHMMMHHMMHh352XssX5522BB9999BBBBBB</tspan>
+<tspan x="24" y="444">hhrHBB@@Si3MGHHG#GSSGMhHHh52AXA25SG9BB9999BBBBB&amp;</tspan>
+<tspan x="24" y="457">GhrM#9@@G;5HS#SS9#99SGGHGM522233MB&amp;BBBBBBBBBBB&amp;&amp;</tspan>
+<tspan x="24" y="470">ShiXS9@@H;3M9BHHHHHHHMG##H353hMhHBBBBBBBBBBBBB&amp;&amp;</tspan>
+<tspan x="24" y="483">G5iX#@@@H;3M#9GGSSSGGGS#9M3hMHMMGGBBBBBBBBBBB&amp;&amp;&amp;</tspan>
+<tspan x="24" y="496">2ssshB&amp;MAi2HHM3hHHHHMHMHGhhMGGHH9GS&amp;BBBBB&amp;&amp;BB&amp;&amp;@</tspan>
+<tspan x="24" y="509">ssrrX55si;2GMh5hHHHMhh3MMhhHGSHSBSHS&amp;B&amp;&amp;&amp;B&amp;B&amp;&amp;&amp;@</tspan>
+<tspan x="24" y="522">srXhh33553MSGh3HSSGM33hMMMMGSSSG9SSM#&amp;BBBB&amp;&amp;B&amp;&amp;@</tspan>
+</text>
+<text x="425" y="34" class="fg" font-size="16">rudraksh@build  ───────────────────────────────────────────────────────</text>
+<text x="425" y="65"><tspan class="muted">. </tspan><tspan class="key">OS</tspan><tspan class="muted">: .................................... </tspan><tspan class="value">Linux, Windows</tspan></text>
+<text x="425" y="89"><tspan class="muted">. </tspan><tspan class="key">Role</tspan><tspan class="muted">: .................................. </tspan><tspan class="value">AI SDE @ Trovex</tspan></text>
+<text x="425" y="113"><tspan class="muted">. </tspan><tspan class="key">Building</tspan><tspan class="muted">: ............................. </tspan><tspan class="value">Backend infra &amp; AI pipelines</tspan></text>
+<text x="425" y="137"><tspan class="muted">. </tspan><tspan class="key">IDE</tspan><tspan class="muted">: .................................. </tspan><tspan class="value">Antigravity, Cursor, T3 Code</tspan></text>
+<text x="425" y="161"><tspan class="muted">. </tspan><tspan class="key">Agents</tspan><tspan class="muted">: .............................. </tspan><tspan class="value">Claude Code, Codex</tspan></text>
+<text x="425" y="185"><tspan class="muted">. </tspan><tspan class="key">Languages</tspan><tspan class="muted">.Programming: ........... </tspan><tspan class="value">Python, JavaScript</tspan></text>
+<text x="425" y="209"><tspan class="muted">. </tspan><tspan class="key">Languages</tspan><tspan class="muted">.Human: .................... </tspan><tspan class="value">English, Hindi, Punjabi</tspan></text>
+<text x="425" y="233"><tspan class="muted">. </tspan><tspan class="key">Stack</tspan><tspan class="muted">.Backend: ...................... </tspan><tspan class="value">FastAPI, asyncio, WebSockets, REST</tspan></text>
+<text x="425" y="257"><tspan class="muted">. </tspan><tspan class="key">Stack</tspan><tspan class="muted">.Data: ................ </tspan><tspan class="value">MongoDB, Redis, SQLite, Firestore, ChromaDB</tspan></text>
+<text x="425" y="281"><tspan class="muted">. </tspan><tspan class="key">Stack</tspan><tspan class="muted">.AI/Voice: ...................... </tspan><tspan class="value">OpenAI, Gemini, Sarvam AI, Cartesia</tspan></text>
+<text x="425" y="305"><tspan class="muted">. </tspan><tspan class="key">Stack</tspan><tspan class="muted">.Runtime: ....................... </tspan><tspan class="value">Pydantic, OAuth2/JWT, Docker, uv</tspan></text>
+<text x="425" y="329"><tspan class="muted">. </tspan><tspan class="key">Stack</tspan><tspan class="muted">.Ops: ........................... </tspan><tspan class="value">AWS CloudWatch</tspan></text>
+<text x="425" y="353"><tspan class="muted">. </tspan><tspan class="key">Past internships</tspan><tspan class="muted">: ................ </tspan><tspan class="value">GyanX · WittingAI · SHODH/Anveshan</tspan></text>
+<text x="425" y="377"><tspan class="muted">. </tspan><tspan class="key">Age</tspan><tspan class="muted">: .................................. </tspan><tspan class="value" id="age_data">—</tspan></text>
+<text x="425" y="385" class="fg" font-size="16">Contact  ─────────────────────────────────────────────────────────────</text>
+<text x="425" y="409"><tspan class="muted">. </tspan><tspan class="key">Email</tspan><tspan class="muted">: ................................ </tspan><tspan class="value">rudrakshgulati5@gmail.com</tspan></text>
+<text x="425" y="433"><tspan class="muted">. </tspan><tspan class="key">LinkedIn</tspan><tspan class="muted">: ............................. </tspan><tspan class="value">rudraksh05</tspan></text>
+<text x="425" y="457"><tspan class="muted">. </tspan><tspan class="key">LeetCode</tspan><tspan class="muted">: ............................ </tspan><tspan class="value">eat_n_code</tspan></text>
+<text x="425" y="493" class="fg" font-size="16">GitHub Stats  ───────────────────────────────────────────────────────</text>
+<text x="425" y="519"><tspan class="muted">. </tspan><tspan class="key">Repos</tspan>: <tspan class="value" id="repo_data">—</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">—</tspan>} | <tspan class="key">Stars</tspan>: <tspan class="value" id="star_data">—</tspan></text>
+<text x="425" y="545"><tspan class="muted">. </tspan><tspan class="key">Commits</tspan>: <tspan class="value" id="commit_data">—</tspan> | <tspan class="key">Followers</tspan>: <tspan class="value" id="follower_data">—</tspan></text>
+<text x="425" y="571"><tspan class="muted">. </tspan><tspan class="key">Lines added</tspan>: <tspan class="plus" id="loc_add">—</tspan> | <tspan class="key">Deleted</tspan>: <tspan class="minus" id="loc_del">—</tspan> | <tspan class="key">Net</tspan>: <tspan class="value" id="loc_data">—</tspan></text>
+<text x="425" y="605" class="muted" font-size="12">Public repos · default branch history · stats refresh daily</text>
+</svg>
