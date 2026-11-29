@@ -52,12 +52,12 @@ text,tspan{white-space:pre}
 <text x="385" y="101"><tspan class="muted">. </tspan><tspan class="key">Role</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">AI SDE</tspan></text>
 <text x="385" y="124"><tspan class="muted">. </tspan><tspan class="key">Building</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Backend, infra and AI pipelines</tspan></text>
 <text x="385" y="147"><tspan class="muted">. </tspan><tspan class="key">IDE</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Antigravity, Cursor, T3 Code</tspan></text>
-<text x="385" y="170"><tspan class="muted">. </tspan><tspan class="key">Agents</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Claude Code, Codex</tspan></text>
+<text x="385" y="170"><tspan class="muted">. </tspan><tspan class="key">Agentic tools</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Claude Code, Codex, Devin</tspan></text>
 <text x="385" y="205"><tspan class="muted">. </tspan><tspan class="key">Languages.Programming</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Python, TypeScript, JavaScript</tspan></text>
 <text x="385" y="228"><tspan class="muted">. </tspan><tspan class="key">Languages.Human</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">English, Hindi, Punjabi</tspan></text>
 <text x="385" y="263" font-size="18" font-weight="700"><tspan class="muted">. </tspan><tspan class="key">Stack</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Decided by the problem, not the trend</tspan></text>
 <text x="385" y="341" class="fg" font-size="19" font-weight="700">Experience</text><line x1="506" y1="335" x2="1090" y2="335" stroke="#d0d7de" stroke-width="1" />
-<text x="385" y="364"><tspan class="muted">. </tspan><tspan class="key">Internships</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Trovex · Devin · GyanX · WittingAI · SHODH</tspan></text>
+<text x="385" y="364"><tspan class="muted">. </tspan><tspan class="key">Internships</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Trovex · GyanX · WittingAI · SHODH</tspan></text>
 <text x="385" y="445" class="fg" font-size="19" font-weight="700">Contact</text><line x1="467" y1="439" x2="1090" y2="439" stroke="#d0d7de" stroke-width="1" />
 <text x="385" y="469"><tspan class="muted">. </tspan><tspan class="key">Email</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">rudrakshgulati5@gmail.com</tspan></text>
 <text x="385" y="496"><tspan class="muted">. </tspan><tspan class="key">LinkedIn</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">rudraksh05</tspan></text>
