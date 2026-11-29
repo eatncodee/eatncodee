@@ -27,7 +27,6 @@ jobs:
       - name: Refresh public GitHub stats
         env:
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
-          BIRTH_DATE: ${{ secrets.BIRTH_DATE }}
         run: python update_stats.py
 
       - name: Commit refreshed panel data
