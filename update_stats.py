@@ -14,7 +14,7 @@ from pathlib import Path
 
 LOGIN = "eatncodee"
 API_URL = "https://api.github.com/graphql"
-TOKEN = os.environ.get("GH_STATS_TOKEN", "")
+TOKEN = os.environ.get("GH_STATS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 CACHE_PATH = Path("stats_cache.json")
 SVG_PATHS = (Path("dark_mode.svg"), Path("light_mode.svg"))
 SVG_NS = "http://www.w3.org/2000/svg"
@@ -24,8 +24,8 @@ ET.register_namespace("", SVG_NS)
 def graphql(query: str, variables: dict) -> dict:
     if not TOKEN:
         raise RuntimeError(
-            "GH_STATS_TOKEN is missing. Add a fine-grained, read-only token "
-            "as a repository Actions secret before running this updater."
+            "An API token is required. Pass GH_STATS_TOKEN or GITHUB_TOKEN "
+            "to the stats updater."
         )
     payload = json.dumps({"query": query, "variables": variables}).encode()
     request = urllib.request.Request(
