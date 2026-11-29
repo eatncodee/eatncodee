@@ -14,6 +14,7 @@ from pathlib import Path
 
 LOGIN = "eatncodee"
 API_URL = "https://api.github.com/graphql"
+REST_URL = "https://api.github.com"
 TOKEN = os.environ.get("GH_STATS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 CACHE_PATH = Path("stats_cache.json")
 SVG_PATHS = (Path("dark_mode.svg"), Path("light_mode.svg"))
@@ -61,17 +62,46 @@ def graphql(query: str, variables: dict) -> dict:
     raise RuntimeError("GitHub API retry limit reached")
 
 
+def public_rest(path: str) -> dict | list:
+    """Read public account/repository metadata without the Actions token."""
+    request = urllib.request.Request(
+        f"{REST_URL}{path}",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "eatncodee-profile-stats",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read())
+
+
+def public_account_stats() -> tuple[int, int, int]:
+    """Return public follower count, owned public repo count, and total stars."""
+    account = public_rest(f"/users/{LOGIN}")
+    repos: list[dict] = []
+    page = 1
+    while True:
+        batch = public_rest(f"/users/{LOGIN}/repos?type=owner&per_page=100&page={page}")
+        repos.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+    return (
+        account["followers"],
+        len(repos),
+        sum(repo["stargazers_count"] for repo in repos),
+    )
+
+
 REPOSITORIES_QUERY = """
 query($login: String!, $cursor: String) {
   user(login: $login) {
-    followers { totalCount }
     repositories(first: 100, after: $cursor,
       ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER],
       privacy: PUBLIC, orderBy: {field: UPDATED_AT, direction: DESC}) {
       edges {
         node {
           nameWithOwner
-          stargazers { totalCount }
           defaultBranchRef {
             name
             target { ... on Commit { history { totalCount } } }
@@ -108,18 +138,16 @@ query($owner: String!, $name: String!, $cursor: String) {
 """
 
 
-def list_public_repositories() -> tuple[int, list[dict]]:
+def list_public_repositories() -> list[dict]:
     cursor = None
     repos: list[dict] = []
-    follower_count = 0
     while True:
         user = graphql(REPOSITORIES_QUERY, {"login": LOGIN, "cursor": cursor})["user"]
-        follower_count = user["followers"]["totalCount"]
         connection = user["repositories"]
         repos.extend(edge["node"] for edge in connection["edges"])
         page = connection["pageInfo"]
         if not page["hasNextPage"]:
-            return follower_count, repos
+            return repos
         cursor = page["endCursor"]
 
 
@@ -154,10 +182,11 @@ def authored_history(repo: dict) -> dict[str, int]:
 
 
 def collect_stats() -> dict[str, int]:
-    followers, repos = list_public_repositories()
+    repos = list_public_repositories()
+    followers, owned_repos, owned_stars = public_account_stats()
     cache = json.loads(CACHE_PATH.read_text()) if CACHE_PATH.exists() else {}
     next_cache = {}
-    owned_repos = owned_stars = contributed_repos = 0
+    contributed_repos = 0
     total_commits = additions = deletions = 0
 
     for repo in repos:
@@ -181,9 +210,6 @@ def collect_stats() -> dict[str, int]:
             "counts": counts,
         }
 
-        if name.split("/", 1)[0].lower() == LOGIN.lower():
-            owned_repos += 1
-            owned_stars += repo["stargazers"]["totalCount"]
         total_commits += counts["commits"]
         additions += counts["additions"]
         deletions += counts["deletions"]
