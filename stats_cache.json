@@ -54,12 +54,12 @@
     }
   },
   "eatncodee/eatncodee": {
-    "branch_commits": 18,
+    "branch_commits": 41,
     "branch_name": "main",
     "counts": {
-      "additions": 760,
-      "commits": 18,
-      "deletions": 272
+      "additions": 1322,
+      "commits": 40,
+      "deletions": 415
     }
   },
   "eatncodee/neetcode-submissions": {
