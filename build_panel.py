@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Render the text half of the profile panel SVGs as a fixed-width terminal grid.
+
+Edit the content below and run `python build_panel.py` to re-render both themes.
+The stats already in the SVGs are kept; `update_stats.py` passes fresh ones.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+# Alignment relies on every line being exactly this many characters, so the
+# layout holds in any monospace font the viewer happens to have.
+WIDTH = 60
+FONT_SIZE = 16
+LINE_HEIGHT = 20
+TEXT_X = 340
+FIRST_LINE_Y = 34
+PANEL_WIDTH = 940
+PANEL_HEIGHT = 530
+
+THEMES = {
+    Path("dark_mode.svg"): (
+        ".bg{fill:#161b22}.fg{fill:#c9d1d9}.key{fill:#ffa657}.value{fill:#a5d6ff}"
+        ".muted{fill:#616e7f}.plus{fill:#3fb950}.minus{fill:#f85149}"
+    ),
+    Path("light_mode.svg"): (
+        ".bg{fill:#f6f8fa}.fg{fill:#24292f}.key{fill:#953800}.value{fill:#0a3069}"
+        ".muted{fill:#c2cfde}.plus{fill:#1a7f37}.minus{fill:#cf222e}"
+    ),
+}
+
+TITLE = "rudraksh@build"
+
+# Each section is a list of groups; groups are separated by a lone "." line.
+SECTIONS: list[tuple[str | None, list[list[tuple[str, str]]]]] = [
+    (None, [
+        [
+            ("OS", "Linux, Windows"),
+            ("Role", "AI SDE"),
+            ("Building", "Backend, infra and AI pipelines"),
+            ("IDE", "Antigravity, Cursor, T3 Code"),
+            ("Agentic tools", "Claude Code, Codex, Devin"),
+        ],
+        [
+            ("Languages.Programming", "Python, TypeScript, JavaScript"),
+            ("Languages.Human", "English, Hindi, Punjabi"),
+        ],
+        [
+            ("Stack", "Decided by the problem, not the trend"),
+        ],
+    ]),
+    ("Experience", [[
+        ("Internships", "Trovex · GyanX · WittingAI · SHODH"),
+    ]]),
+    ("Contact", [[
+        ("Email", "rudrakshgulati5@gmail.com"),
+        ("LinkedIn", "rudraksh05"),
+        ("LeetCode", "eat_n_code"),
+    ]]),
+]
+
+STAT_IDS = (
+    "repo_data", "contrib_data", "star_data", "commit_data",
+    "follower_data", "loc_data", "loc_add", "loc_del",
+)
+
+# Character column where " | " starts on the two-column stats rows.
+STATS_PIPE_COLUMN = 34
+
+Segment = tuple[str, str] | tuple[str, str, str]  # (class, text[, id])
+Line = list[Segment]
+
+
+def dots(width: int) -> Segment:
+    """Dot leader filling `width` characters, padded by a space on each side."""
+    text = " " + "." * (width - 2) + " " if width >= 3 else " " * max(width, 1)
+    return ("muted", text)
+
+
+def line_length(line: Line) -> int:
+    return sum(len(segment[1]) for segment in line)
+
+
+def pad_to(line: Line, width: int, insert_at: int) -> Line:
+    """Insert a dot leader at `insert_at` so the line is `width` characters."""
+    return line[:insert_at] + [dots(width - line_length(line))] + line[insert_at:]
+
+
+def rule(label: str) -> Line:
+    text = label + " "
+    return [("fg", text), ("muted", "─" * (WIDTH - len(text)))]
+
+
+def row(key: str, value: str) -> Line:
+    line: Line = [("muted", ". "), ("key", key), ("muted", ":"), ("value", value)]
+    if line_length(line) + 1 > WIDTH:
+        raise ValueError(f"Row for {key!r} is longer than {WIDTH} characters")
+    return pad_to(line, WIDTH, 3)
+
+
+def stat(stats: dict[str, int], key: str, cls: str = "value") -> Segment:
+    return (cls, f"{stats[key]:,}", key)
+
+
+def stats_lines(stats: dict[str, int]) -> list[Line]:
+    def two_columns(left: Line, right: Line) -> Line:
+        left = pad_to(left, STATS_PIPE_COLUMN, 3)
+        right = [("muted", " | ")] + right
+        return left + pad_to(right, WIDTH - STATS_PIPE_COLUMN, 3)
+
+    repos = two_columns(
+        [("muted", ". "), ("key", "Repos"), ("muted", ":"), stat(stats, "repo_data"),
+         ("muted", " {"), ("key", "Contributed"), ("muted", ": "),
+         stat(stats, "contrib_data"), ("muted", "}")],
+        [("key", "Stars"), ("muted", ":"), stat(stats, "star_data")],
+    )
+    commits = two_columns(
+        [("muted", ". "), ("key", "Commits"), ("muted", ":"), stat(stats, "commit_data")],
+        [("key", "Followers"), ("muted", ":"), stat(stats, "follower_data")],
+    )
+    loc = pad_to(
+        [("muted", ". "), ("key", "Lines of Code on GitHub"), ("muted", ":"),
+         stat(stats, "loc_data"), ("muted", " ("), ("plus", "+"),
+         stat(stats, "loc_add", "plus"), ("muted", ", "), ("minus", "-"),
+         stat(stats, "loc_del", "minus"), ("muted", ")")],
+        WIDTH, 3,
+    )
+    return [repos, commits, loc]
+
+
+def build_lines(stats: dict[str, int]) -> list[Line]:
+    lines: list[Line] = [rule(TITLE)]
+    for heading, groups in SECTIONS:
+        if heading:
+            lines += [[], rule(f"- {heading}")]
+        for index, group in enumerate(groups):
+            if index:
+                lines.append([("muted", ".")])
+            lines += [row(key, value) for key, value in group]
+    lines += [[], rule("- GitHub Stats")] + stats_lines(stats)
+    return lines
+
+
+def render_line(line: Line, y: int) -> str:
+    parts = []
+    for segment in line:
+        cls, text = segment[0], escape(segment[1])
+        id_attr = f' id="{segment[2]}"' if len(segment) == 3 else ""
+        parts.append(f'<tspan class="{cls}"{id_attr}>{text}</tspan>')
+    return f'<tspan x="{TEXT_X}" y="{y}">{"".join(parts)}</tspan>'
+
+
+def render_svg(style: str, portrait: str, stats: dict[str, int]) -> str:
+    lines = build_lines(stats)
+    body = "\n".join(
+        render_line(line, FIRST_LINE_Y + index * LINE_HEIGHT)
+        for index, line in enumerate(lines) if line
+    )
+    return (
+        "<?xml version='1.0' encoding='utf-8'?>\n"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{PANEL_WIDTH}" height="{PANEL_HEIGHT}" '
+        f'viewBox="0 0 {PANEL_WIDTH} {PANEL_HEIGHT}" '
+        f"font-family=\"Consolas, 'Courier New', monospace\" font-size=\"{FONT_SIZE}\">\n"
+        f"<style>\n{style}\ntext,tspan{{white-space:pre}}\n</style>\n"
+        f'<rect class="bg" width="{PANEL_WIDTH}" height="{PANEL_HEIGHT}" rx="16" />\n'
+        f"{portrait}\n"
+        f'<text class="fg">\n{body}\n</text>\n'
+        "</svg>\n"
+    )
+
+
+PORTRAIT_PATTERN = re.compile(r'<text x="24".*?</text>', re.DOTALL)
+
+
+def read_portrait(svg: str) -> str:
+    match = PORTRAIT_PATTERN.search(svg)
+    if not match:
+        raise RuntimeError("Portrait block not found in SVG")
+    return match.group(0)
+
+
+def read_stats(svg: str) -> dict[str, int]:
+    stats = {}
+    for key in STAT_IDS:
+        match = re.search(rf'id="{key}">([\d,]+)<', svg)
+        if not match:
+            raise RuntimeError(f"Stat {key!r} not found in SVG")
+        stats[key] = int(match.group(1).replace(",", ""))
+    return stats
+
+
+def write_panels(stats: dict[str, int] | None = None) -> None:
+    for path, style in THEMES.items():
+        current = path.read_text(encoding="utf-8")
+        values = stats if stats is not None else read_stats(current)
+        path.write_text(render_svg(style, read_portrait(current), values), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    write_panels()
