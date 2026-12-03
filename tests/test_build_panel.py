@@ -5,9 +5,11 @@ import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 import build_panel  # noqa: E402
+import make_art  # noqa: E402
 
 SMALL = {
     "repo_data": 6, "contrib_data": 6, "star_data": 3, "commit_data": 150,
@@ -41,11 +43,21 @@ class BuildPanelTests(unittest.TestCase):
             build_panel.row("Key", "x" * build_panel.WIDTH)
 
     def test_rendered_svg_is_valid_and_round_trips_stats(self):
-        portrait = '<text x="24" y="30" class="fg" font-size="10">\n<tspan>a&amp;b</tspan>\n</text>'
-        svg = build_panel.render_svg(".bg{}", portrait, LARGE, TODAY)
+        svg = build_panel.render_svg(".bg{}", ["a&b <plate>", "", "███"], LARGE, TODAY)
         ET.fromstring(svg.split("\n", 1)[1])
         self.assertEqual(build_panel.read_stats(svg), LARGE)
-        self.assertEqual(build_panel.read_portrait(svg), portrait)
+        self.assertIn("a&amp;b &lt;plate&gt;", svg)
+
+    def test_artwork_fits_beside_the_text(self):
+        for art_path in build_panel.ART.values():
+            art = (ROOT / art_path).read_text(encoding="utf-8").splitlines()
+            self.assertLessEqual(max(map(len, art)), build_panel.ART_COLUMNS, art_path)
+            self.assertLessEqual(len(art) * build_panel.ART_LINE_HEIGHT, build_panel.PANEL_HEIGHT - 20)
+
+    def test_committed_artwork_matches_generator(self):
+        for theme in make_art.SHADES:
+            committed = (ROOT / "art" / f"dish_{theme}.txt").read_text(encoding="utf-8").splitlines()
+            self.assertEqual([line.rstrip() for line in make_art.dish(theme)], committed, theme)
 
     def test_uptime_borrows_days_from_previous_month(self):
         self.assertEqual(build_panel.uptime(TODAY, BORN), "26 years, 8 months, 19 days")
