@@ -20,8 +20,8 @@ from xml.sax.saxutils import escape
 # Alignment relies on every line being exactly this many characters, so the
 # layout holds in any monospace font the viewer happens to have.
 WIDTH = 60
-FONT_SIZE = 16
-LINE_HEIGHT = 20
+FONT_SIZE = 14
+LINE_HEIGHT = 18
 PADDING = 24
 # Wide enough that, on a 1080p screen, the text starts just below the fold.
 SECTION_GAP = 60
@@ -29,8 +29,12 @@ SECTION_GAP = 60
 # The artwork sits above the text rather than beside it: GitHub scales README
 # images down to its ~846px column, and side by side everything became tiny.
 # Keep the panel narrow so it is shown at (or above) full size.
-TEXT_X = PADDING
-PANEL_WIDTH = 2 * PADDING + round(WIDTH * FONT_SIZE * 0.6)
+# The width is fixed rather than derived from FONT_SIZE: GitHub stretches the
+# image to its column, so a narrower panel would just be enlarged back and the
+# text would look no smaller. Changing FONT_SIZE alone changes the text's size.
+CONTENT_WIDTH = 576
+PANEL_WIDTH = 2 * PADDING + CONTENT_WIDTH
+TEXT_X = PADDING + round((CONTENT_WIDTH - WIDTH * FONT_SIZE * 0.6) / 2)
 
 # Widest line in art/*.txt; tests fail if the artwork outgrows it.
 ART_COLUMNS = 88
@@ -40,7 +44,7 @@ ART_COLUMNS = 88
 ART_SECTION_MAX_HEIGHT = 546
 ART_FONT_SIZE = 9.6
 ART_LINE_HEIGHT = round(ART_FONT_SIZE * 1.15, 2)
-ART_X = PADDING + round((WIDTH * FONT_SIZE - ART_COLUMNS * ART_FONT_SIZE) * 0.6 / 2)
+ART_X = PADDING + round((CONTENT_WIDTH - ART_COLUMNS * ART_FONT_SIZE * 0.6) / 2)
 
 THEMES = {
     Path("dark_mode.svg"): (

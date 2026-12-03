@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="1051" viewBox="0 0 624 1051" font-family="Consolas, 'Courier New', monospace" font-size="14">
+<style>
+.bg{fill:#f6f8fa}.fg{fill:#24292f}.key{fill:#953800}.value{fill:#0a3069}.muted{fill:#c2cfde}.plus{fill:#1a7f37}.minus{fill:#cf222e}
+text,tspan{white-space:pre}
+</style>
+<rect class="bg" width="624" height="1051" rx="16" />
+<text class="fg" font-size="9.6">
+<tspan x="59" y="32.8">                                       (     )     (</tspan>
+<tspan x="59" y="43.9">                                        )   (     )</tspan>
+<tspan x="59" y="54.9">                                       (     )   (</tspan>
+<tspan x="59" y="66.0">                                        )   (     )</tspan>
+<tspan x="59" y="77.0">                                   ==--------------===+</tspan>
+<tspan x="59" y="88.0">                              =--:::......::::::::::::---==+</tspan>
+<tspan x="59" y="99.1">| | | |                   =--::....::-----      ===-----:::-==++                      _</tspan>
+<tspan x="59" y="110.1">| | | |                 -::...::--                      ==---:-==+                   / |</tspan>
+<tspan x="59" y="121.2">| | | |              --:...::-                              ==----=+*               /  |</tspan>
+<tspan x="59" y="132.2">\_____/            --:...:-                                    +=---=+*             |  |</tspan>
+<tspan x="59" y="143.2">  | |             -:...:-                                       .+==-==+            |  |</tspan>
+<tspan x="59" y="154.3">  | |           --:..:-                                          ..+==-=+*          |  |</tspan>
+<tspan x="59" y="165.3">  | |          -:...:                                              ..+=-=+*         \  |</tspan>
+<tspan x="59" y="176.4">  | |         -:..:-            ███████╗ █████╗ ████████╗           ..+===+*         | |</tspan>
+<tspan x="59" y="187.4">  | |        -:..:-             ██╔════╝██╔══██╗╚══██╔══╝             .*+==+*        | |</tspan>
+<tspan x="59" y="198.4">  | |       =-:.:-               █████╗  ███████║   ██║                .*+=+*#       | |</tspan>
+<tspan x="59" y="209.5">  | |       -:..:                ██╔══╝  ██╔══██║   ██║                ..+==+*       | |</tspan>
+<tspan x="59" y="220.5">  | |      =-:.:-                ███████╗██║  ██║   ██║                 .*+=+*#      | |</tspan>
+<tspan x="59" y="231.6">  | |      -:.:-                 ╚══════╝╚═╝  ╚═╝   ╚═╝                 ..*+=+*      | |</tspan>
+<tspan x="59" y="242.6">  | |      -:.:-                                                         .*+=+*      | |</tspan>
+<tspan x="59" y="253.6">  | |      -:.:-                          { n }                          .*+=+*      | |</tspan>
+<tspan x="59" y="264.7">  | |      -:.:-                                                         .*+=+*      | |</tspan>
+<tspan x="59" y="275.7">  | |      -:.:-         ██████╗ ██████╗ ██████╗ ███████╗███████╗        .*+=+*      | |</tspan>
+<tspan x="59" y="286.8">  | |      =-::-        ██╔════╝██╔═══██╗██╔══██╗██╔════╝██╔════╝       ..*++*#      | |</tspan>
+<tspan x="59" y="297.8">  | |      =-::-=        ██║     ██║   ██║██║  ██║█████╗  █████╗        .#*++*#      | |</tspan>
+<tspan x="59" y="308.8">  | |       =-::-        ██║     ██║   ██║██║  ██║██╔══╝  ██╔══╝       ..*++*#       | |</tspan>
+<tspan x="59" y="319.9">  | |       +=-:-=      ╚██████╗╚██████╔╝██████╔╝███████╗███████╗      .#*++*#       | |</tspan>
+<tspan x="59" y="330.9">  | |        =-::-=      ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝╚══════╝     .#*++*#        | |</tspan>
+<tspan x="59" y="342.0">  | |         ==-:-=                                                ..#*++*#         | |</tspan>
+<tspan x="59" y="353.0">  | |          +=-:-=                                              ..#*+**#          | |</tspan>
+<tspan x="59" y="364.0">  | |           +=-:-=+                                          ..#*++*#%           | |</tspan>
+<tspan x="59" y="375.1">  | |             +=-:-=+ .                                    ..#**++*#             | |</tspan>
+<tspan x="59" y="386.1">  | |              ++=---=+..                                ..#*+++*#%              | |</tspan>
+<tspan x="59" y="397.2">  | |                *+==--=++...                        ...#**++**#%                | |</tspan>
+<tspan x="59" y="408.2">  | |                   ++==--=++*....              ....#***+++*##                   | |</tspan>
+<tspan x="59" y="419.2">  \_/                     *+++==-==+++****......##*****++++**##%                     \_/</tspan>
+<tspan x="59" y="430.3">                              **+++=========+++++===+++***##</tspan>
+<tspan x="59" y="441.3">                                   #***************####</tspan>
+<tspan x="59" y="474.4">                       .-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-.</tspan>
+<tspan x="59" y="485.5">                      {   ~*~  today's special  ·  fresh code  ~*~  }</tspan>
+<tspan x="59" y="496.5">                       '-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-'</tspan>
+<tspan x="59" y="518.6">                               served hot, daily since 2025</tspan>
+</text>
+<text class="fg">
+<tspan x="60" y="595"><tspan class="fg">rudraksh@build </tspan><tspan class="muted">─────────────────────────────────────────────</tspan></tspan>
+<tspan x="60" y="613"><tspan class="muted">. </tspan><tspan class="key">OS</tspan><tspan class="muted">:</tspan><tspan class="muted"> ....................................... </tspan><tspan class="value">Linux, Windows</tspan></tspan>
+<tspan x="60" y="631"><tspan class="muted">. </tspan><tspan class="key">Uptime</tspan><tspan class="muted">:</tspan><tspan class="muted"> ....................... </tspan><tspan class="value">21 years, 1 month, 29 days</tspan></tspan>
+<tspan x="60" y="649"><tspan class="muted">. </tspan><tspan class="key">Role</tspan><tspan class="muted">:</tspan><tspan class="muted"> ............................................. </tspan><tspan class="value">AI SDE</tspan></tspan>
+<tspan x="60" y="667"><tspan class="muted">. </tspan><tspan class="key">Building</tspan><tspan class="muted">:</tspan><tspan class="muted"> ................ </tspan><tspan class="value">Backend, infra and AI pipelines</tspan></tspan>
+<tspan x="60" y="685"><tspan class="muted">. </tspan><tspan class="key">IDE</tspan><tspan class="muted">:</tspan><tspan class="muted"> ........................ </tspan><tspan class="value">Antigravity, Cursor, T3 Code</tspan></tspan>
+<tspan x="60" y="703"><tspan class="muted">. </tspan><tspan class="key">Agentic tools</tspan><tspan class="muted">:</tspan><tspan class="muted"> ................. </tspan><tspan class="value">Claude Code, Codex, Devin</tspan></tspan>
+<tspan x="60" y="721"><tspan class="muted">.</tspan></tspan>
+<tspan x="60" y="739"><tspan class="muted">. </tspan><tspan class="key">Languages.Programming</tspan><tspan class="muted">:</tspan><tspan class="muted"> .... </tspan><tspan class="value">Python, TypeScript, JavaScript</tspan></tspan>
+<tspan x="60" y="757"><tspan class="muted">. </tspan><tspan class="key">Languages.Human</tspan><tspan class="muted">:</tspan><tspan class="muted"> ................. </tspan><tspan class="value">English, Hindi, Punjabi</tspan></tspan>
+<tspan x="60" y="775"><tspan class="muted">.</tspan></tspan>
+<tspan x="60" y="793"><tspan class="muted">. </tspan><tspan class="key">Stack</tspan><tspan class="muted">:</tspan><tspan class="muted"> ............. </tspan><tspan class="value">Decided by the problem, not the trend</tspan></tspan>
+<tspan x="60" y="829"><tspan class="fg">- Experience </tspan><tspan class="muted">───────────────────────────────────────────────</tspan></tspan>
+<tspan x="60" y="847"><tspan class="muted">. </tspan><tspan class="key">Internships</tspan><tspan class="muted">:</tspan><tspan class="muted"> .......... </tspan><tspan class="value">Trovex · GyanX · WittingAI · SHODH</tspan></tspan>
+<tspan x="60" y="883"><tspan class="fg">- Contact </tspan><tspan class="muted">──────────────────────────────────────────────────</tspan></tspan>
+<tspan x="60" y="901"><tspan class="muted">. </tspan><tspan class="key">Email</tspan><tspan class="muted">:</tspan><tspan class="muted"> ......................... </tspan><tspan class="value">rudrakshgulati5@gmail.com</tspan></tspan>
+<tspan x="60" y="919"><tspan class="muted">. </tspan><tspan class="key">LinkedIn</tspan><tspan class="muted">:</tspan><tspan class="muted"> ..................................... </tspan><tspan class="value">rudraksh05</tspan></tspan>
+<tspan x="60" y="937"><tspan class="muted">. </tspan><tspan class="key">LeetCode</tspan><tspan class="muted">:</tspan><tspan class="muted"> ..................................... </tspan><tspan class="value">eat_n_code</tspan></tspan>
+<tspan x="60" y="973"><tspan class="fg">- GitHub Stats </tspan><tspan class="muted">─────────────────────────────────────────────</tspan></tspan>
+<tspan x="60" y="991"><tspan class="muted">. </tspan><tspan class="key">Repos</tspan><tspan class="muted">:</tspan><tspan class="muted"> .... </tspan><tspan class="value" id="repo_data">17</tspan><tspan class="muted"> {</tspan><tspan class="key">Contributed</tspan><tspan class="muted">: </tspan><tspan class="value" id="contrib_data">20</tspan><tspan class="muted">}</tspan><tspan class="muted"> | </tspan><tspan class="key">Stars</tspan><tspan class="muted">:</tspan><tspan class="muted"> .............. </tspan><tspan class="value" id="star_data">3</tspan></tspan>
+<tspan x="60" y="1009"><tspan class="muted">. </tspan><tspan class="key">Commits</tspan><tspan class="muted">:</tspan><tspan class="muted"> ................... </tspan><tspan class="value" id="commit_data">320</tspan><tspan class="muted"> | </tspan><tspan class="key">Followers</tspan><tspan class="muted">:</tspan><tspan class="muted"> .......... </tspan><tspan class="value" id="follower_data">8</tspan></tspan>
+<tspan x="60" y="1027"><tspan class="muted">. </tspan><tspan class="key">Lines of Code on GitHub</tspan><tspan class="muted">:</tspan><tspan class="muted"> ...... </tspan><tspan class="value" id="loc_data">141,899</tspan><tspan class="muted"> (</tspan><tspan class="plus">+</tspan><tspan class="plus" id="loc_add">151,409</tspan><tspan class="muted">, </tspan><tspan class="minus">-</tspan><tspan class="minus" id="loc_del">9,510</tspan><tspan class="muted">)</tspan></tspan>
+</text>
+</svg>
