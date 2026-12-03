@@ -23,7 +23,8 @@ WIDTH = 60
 FONT_SIZE = 16
 LINE_HEIGHT = 20
 PADDING = 24
-SECTION_GAP = 24
+# Wide enough that, on a 1080p screen, the text starts just below the fold.
+SECTION_GAP = 60
 
 # The artwork sits above the text rather than beside it: GitHub scales README
 # images down to its ~846px column, and side by side everything became tiny.
@@ -33,9 +34,13 @@ PANEL_WIDTH = 2 * PADDING + round(WIDTH * FONT_SIZE * 0.6)
 
 # Widest line in art/*.txt; tests fail if the artwork outgrows it.
 ART_COLUMNS = 88
-# Sized so the widest art line spans exactly the text grid's width.
-ART_FONT_SIZE = round(WIDTH * FONT_SIZE / ART_COLUMNS, 1)
-ART_LINE_HEIGHT = round(ART_FONT_SIZE * 1.2, 2)
+# Sized so the plate section (padding + art + gap) stays within
+# ART_SECTION_MAX_HEIGHT: shown at ~1.36x in GitHub's ~846px column, that keeps
+# the whole plate above the fold of a 1080p screen and the text on the next scroll.
+ART_SECTION_MAX_HEIGHT = 546
+ART_FONT_SIZE = 9.6
+ART_LINE_HEIGHT = round(ART_FONT_SIZE * 1.15, 2)
+ART_X = PADDING + round((WIDTH * FONT_SIZE - ART_COLUMNS * ART_FONT_SIZE) * 0.6 / 2)
 
 THEMES = {
     Path("dark_mode.svg"): (
@@ -222,7 +227,7 @@ def layout(art_rows: int, text_rows: int) -> tuple[float, float]:
 def render_art(art: list[str]) -> str:
     first_y = PADDING + ART_LINE_HEIGHT * 0.8
     spans = "\n".join(
-        f'<tspan x="{TEXT_X}" y="{first_y + index * ART_LINE_HEIGHT:.1f}">{escape(line)}</tspan>'
+        f'<tspan x="{ART_X}" y="{first_y + index * ART_LINE_HEIGHT:.1f}">{escape(line)}</tspan>'
         for index, line in enumerate(art) if line
     )
     return f'<text class="fg" font-size="{ART_FONT_SIZE}">\n{spans}\n</text>'
