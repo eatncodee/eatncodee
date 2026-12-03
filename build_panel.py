@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Render the text half of the profile panel SVGs as a fixed-width terminal grid.
+"""Render the profile panel SVGs: artwork on the left, a fixed-width terminal grid on the right.
 
 Edit the content below and run `python build_panel.py` to re-render both themes.
-The stats already in the SVGs are kept; `update_stats.py` passes fresh ones.
+The artwork comes from art/ (see make_art.py). The stats already in the SVGs are
+kept; `update_stats.py` passes fresh ones.
 """
 
 from __future__ import annotations
@@ -21,10 +22,18 @@ from xml.sax.saxutils import escape
 WIDTH = 60
 FONT_SIZE = 16
 LINE_HEIGHT = 20
-TEXT_X = 340
 FIRST_LINE_Y = 34
-PANEL_WIDTH = 940
 PANEL_HEIGHT = 530
+
+ART_X = 24
+ART_FONT_SIZE = 8
+ART_LINE_HEIGHT = 9.6
+# Widest line in art/*.txt; tests fail if the artwork outgrows it.
+ART_COLUMNS = 88
+# 0.6em is the widest advance among common monospace fonts, so the text column
+# starts clear of the artwork whichever font the viewer has.
+TEXT_X = ART_X + round(ART_COLUMNS * ART_FONT_SIZE * 0.6) + 28
+PANEL_WIDTH = TEXT_X + round(WIDTH * FONT_SIZE * 0.6) + 24
 
 THEMES = {
     Path("dark_mode.svg"): (
@@ -35,6 +44,10 @@ THEMES = {
         ".bg{fill:#f6f8fa}.fg{fill:#24292f}.key{fill:#953800}.value{fill:#0a3069}"
         ".muted{fill:#c2cfde}.plus{fill:#1a7f37}.minus{fill:#cf222e}"
     ),
+}
+ART = {
+    Path("dark_mode.svg"): Path("art/dish_dark.txt"),
+    Path("light_mode.svg"): Path("art/dish_light.txt"),
 }
 
 TITLE = "rudraksh@build"
@@ -197,7 +210,16 @@ def render_line(line: Line, y: int) -> str:
     return f'<tspan x="{TEXT_X}" y="{y}">{"".join(parts)}</tspan>'
 
 
-def render_svg(style: str, portrait: str, stats: dict[str, int], today: date) -> str:
+def render_art(art: list[str]) -> str:
+    first_y = (PANEL_HEIGHT - len(art) * ART_LINE_HEIGHT) / 2 + ART_LINE_HEIGHT * 0.8
+    spans = "\n".join(
+        f'<tspan x="{ART_X}" y="{first_y + index * ART_LINE_HEIGHT:.1f}">{escape(line)}</tspan>'
+        for index, line in enumerate(art) if line
+    )
+    return f'<text class="fg" font-size="{ART_FONT_SIZE}">\n{spans}\n</text>'
+
+
+def render_svg(style: str, art: list[str], stats: dict[str, int], today: date) -> str:
     lines = build_lines(stats, today)
     body = "\n".join(
         render_line(line, FIRST_LINE_Y + index * LINE_HEIGHT)
@@ -210,20 +232,10 @@ def render_svg(style: str, portrait: str, stats: dict[str, int], today: date) ->
         f"font-family=\"Consolas, 'Courier New', monospace\" font-size=\"{FONT_SIZE}\">\n"
         f"<style>\n{style}\ntext,tspan{{white-space:pre}}\n</style>\n"
         f'<rect class="bg" width="{PANEL_WIDTH}" height="{PANEL_HEIGHT}" rx="16" />\n'
-        f"{portrait}\n"
+        f"{render_art(art)}\n"
         f'<text class="fg">\n{body}\n</text>\n'
         "</svg>\n"
     )
-
-
-PORTRAIT_PATTERN = re.compile(r'<text x="24".*?</text>', re.DOTALL)
-
-
-def read_portrait(svg: str) -> str:
-    match = PORTRAIT_PATTERN.search(svg)
-    if not match:
-        raise RuntimeError("Portrait block not found in SVG")
-    return match.group(0)
 
 
 def read_stats(svg: str) -> dict[str, int]:
@@ -245,7 +257,8 @@ def write_panels(stats: dict[str, int] | None = None, today: date | None = None)
     for path, style in THEMES.items():
         current = path.read_text(encoding="utf-8")
         values = stats if stats is not None else read_stats(current)
-        path.write_text(render_svg(style, read_portrait(current), values, today), encoding="utf-8")
+        art = ART[path].read_text(encoding="utf-8").splitlines()
+        path.write_text(render_svg(style, art, values, today), encoding="utf-8")
 
 
 if __name__ == "__main__":
