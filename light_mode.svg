@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" font-family="Consolas, 'Courier New', monospace" font-size="17">
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="530" viewBox="0 0 940 530" font-family="Consolas, 'Courier New', monospace" font-size="16">
 <style>
 .bg{fill:#f6f8fa}.fg{fill:#24292f}.key{fill:#953800}.value{fill:#0a3069}.muted{fill:#c2cfde}.plus{fill:#1a7f37}.minus{fill:#cf222e}
 text,tspan{white-space:pre}
 </style>
-<rect class="bg" width="1120" height="720" rx="16" />
+<rect class="bg" width="940" height="530" rx="16" />
 <text x="24" y="30" class="fg" font-size="10">
 <tspan x="24" y="28">:i;;;:,..             ssX22A5333hh35253333h33532</tspan>
 <tspan x="24" y="41">:i;;::,,.     ,iiX2XX232riA2h3hhhhh33HGGGGGM335A</tspan>
@@ -46,24 +46,27 @@ text,tspan{white-space:pre}
 <tspan x="24" y="509">ssrrX55si;2GMh5hHHHMhh3MMhhHGSHSBSHS&amp;B&amp;&amp;&amp;B&amp;B&amp;&amp;&amp;@</tspan>
 <tspan x="24" y="496">srXhh33553MSGh3HSSGM33hMMMMGSSSG9SSM#&amp;BBBB&amp;&amp;B&amp;&amp;@</tspan>
 </text>
-<text x="385" y="34" class="fg" font-size="22" font-weight="700">rudraksh@build</text><line x1="555" y1="27" x2="1090" y2="27" stroke="#d0d7de" stroke-width="1" />
-<text x="385" y="58" class="fg" font-size="19" font-weight="700">Profile</text><line x1="456" y1="52" x2="1090" y2="52" stroke="#d0d7de" stroke-width="1" />
-<text x="385" y="78"><tspan class="muted">. </tspan><tspan class="key">OS</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Linux, Windows</tspan></text>
-<text x="385" y="101"><tspan class="muted">. </tspan><tspan class="key">Role</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">AI SDE</tspan></text>
-<text x="385" y="124"><tspan class="muted">. </tspan><tspan class="key">Building</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Backend, infra and AI pipelines</tspan></text>
-<text x="385" y="147"><tspan class="muted">. </tspan><tspan class="key">IDE</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Antigravity, Cursor, T3 Code</tspan></text>
-<text x="385" y="170"><tspan class="muted">. </tspan><tspan class="key">Agentic tools</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Claude Code, Codex, Devin</tspan></text>
-<text x="385" y="205"><tspan class="muted">. </tspan><tspan class="key">Languages.Programming</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Python, TypeScript, JavaScript</tspan></text>
-<text x="385" y="228"><tspan class="muted">. </tspan><tspan class="key">Languages.Human</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">English, Hindi, Punjabi</tspan></text>
-<text x="385" y="263" font-size="18" font-weight="700"><tspan class="muted">. </tspan><tspan class="key">Stack</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Decided by the problem, not the trend</tspan></text>
-<text x="385" y="341" class="fg" font-size="19" font-weight="700">Experience</text><line x1="506" y1="335" x2="1090" y2="335" stroke="#d0d7de" stroke-width="1" />
-<text x="385" y="364"><tspan class="muted">. </tspan><tspan class="key">Internships</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">Trovex · GyanX · WittingAI · SHODH</tspan></text>
-<text x="385" y="445" class="fg" font-size="19" font-weight="700">Contact</text><line x1="467" y1="439" x2="1090" y2="439" stroke="#d0d7de" stroke-width="1" />
-<text x="385" y="469"><tspan class="muted">. </tspan><tspan class="key">Email</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">rudrakshgulati5@gmail.com</tspan></text>
-<text x="385" y="496"><tspan class="muted">. </tspan><tspan class="key">LinkedIn</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">rudraksh05</tspan></text>
-<text x="385" y="523"><tspan class="muted">. </tspan><tspan class="key">LeetCode</tspan><tspan class="muted">: </tspan><tspan class="value" x="1090" text-anchor="end">eat_n_code</tspan></text>
-<text x="385" y="608" class="fg" font-size="19" font-weight="700">GitHub Stats</text><line x1="508" y1="602" x2="1090" y2="602" stroke="#d0d7de" stroke-width="1" />
-<text x="385" y="632"><tspan class="muted">. </tspan><tspan class="key">Repos</tspan><tspan class="muted">: </tspan><tspan x="1090" text-anchor="end"><tspan class="value" id="repo_data">6</tspan><tspan class="muted"> {</tspan><tspan class="key">Contributed</tspan><tspan class="muted">: </tspan><tspan class="value" id="contrib_data">6</tspan><tspan class="muted">} | </tspan><tspan class="key">Stars</tspan><tspan class="muted">: </tspan><tspan class="value" id="star_data">3</tspan></tspan></text>
-<text x="385" y="660"><tspan class="muted">. </tspan><tspan class="key">Commits</tspan><tspan class="muted">: </tspan><tspan x="1090" text-anchor="end"><tspan class="value" id="commit_data">150</tspan><tspan class="muted"> | </tspan><tspan class="key">Followers</tspan><tspan class="muted">: </tspan><tspan class="value" id="follower_data">8</tspan></tspan></text>
-<text x="385" y="688"><tspan class="muted">. </tspan><tspan class="key">Lines of Code on GitHub</tspan><tspan class="muted">: </tspan><tspan class="value" id="loc_data">14,799</tspan><tspan class="muted"> (</tspan><tspan class="plus">+</tspan><tspan class="plus" id="loc_add">17,917</tspan><tspan class="muted">, </tspan><tspan class="minus">-</tspan><tspan class="minus" id="loc_del">3,118</tspan><tspan class="muted">)</tspan></text>
+<text class="fg">
+<tspan x="340" y="34"><tspan class="fg">rudraksh@build </tspan><tspan class="muted">─────────────────────────────────────────────</tspan></tspan>
+<tspan x="340" y="54"><tspan class="muted">. </tspan><tspan class="key">OS</tspan><tspan class="muted">:</tspan><tspan class="muted"> ....................................... </tspan><tspan class="value">Linux, Windows</tspan></tspan>
+<tspan x="340" y="74"><tspan class="muted">. </tspan><tspan class="key">Role</tspan><tspan class="muted">:</tspan><tspan class="muted"> ............................................. </tspan><tspan class="value">AI SDE</tspan></tspan>
+<tspan x="340" y="94"><tspan class="muted">. </tspan><tspan class="key">Building</tspan><tspan class="muted">:</tspan><tspan class="muted"> ................ </tspan><tspan class="value">Backend, infra and AI pipelines</tspan></tspan>
+<tspan x="340" y="114"><tspan class="muted">. </tspan><tspan class="key">IDE</tspan><tspan class="muted">:</tspan><tspan class="muted"> ........................ </tspan><tspan class="value">Antigravity, Cursor, T3 Code</tspan></tspan>
+<tspan x="340" y="134"><tspan class="muted">. </tspan><tspan class="key">Agentic tools</tspan><tspan class="muted">:</tspan><tspan class="muted"> ................. </tspan><tspan class="value">Claude Code, Codex, Devin</tspan></tspan>
+<tspan x="340" y="154"><tspan class="muted">.</tspan></tspan>
+<tspan x="340" y="174"><tspan class="muted">. </tspan><tspan class="key">Languages.Programming</tspan><tspan class="muted">:</tspan><tspan class="muted"> .... </tspan><tspan class="value">Python, TypeScript, JavaScript</tspan></tspan>
+<tspan x="340" y="194"><tspan class="muted">. </tspan><tspan class="key">Languages.Human</tspan><tspan class="muted">:</tspan><tspan class="muted"> ................. </tspan><tspan class="value">English, Hindi, Punjabi</tspan></tspan>
+<tspan x="340" y="214"><tspan class="muted">.</tspan></tspan>
+<tspan x="340" y="234"><tspan class="muted">. </tspan><tspan class="key">Stack</tspan><tspan class="muted">:</tspan><tspan class="muted"> ............. </tspan><tspan class="value">Decided by the problem, not the trend</tspan></tspan>
+<tspan x="340" y="274"><tspan class="fg">- Experience </tspan><tspan class="muted">───────────────────────────────────────────────</tspan></tspan>
+<tspan x="340" y="294"><tspan class="muted">. </tspan><tspan class="key">Internships</tspan><tspan class="muted">:</tspan><tspan class="muted"> .......... </tspan><tspan class="value">Trovex · GyanX · WittingAI · SHODH</tspan></tspan>
+<tspan x="340" y="334"><tspan class="fg">- Contact </tspan><tspan class="muted">──────────────────────────────────────────────────</tspan></tspan>
+<tspan x="340" y="354"><tspan class="muted">. </tspan><tspan class="key">Email</tspan><tspan class="muted">:</tspan><tspan class="muted"> ......................... </tspan><tspan class="value">rudrakshgulati5@gmail.com</tspan></tspan>
+<tspan x="340" y="374"><tspan class="muted">. </tspan><tspan class="key">LinkedIn</tspan><tspan class="muted">:</tspan><tspan class="muted"> ..................................... </tspan><tspan class="value">rudraksh05</tspan></tspan>
+<tspan x="340" y="394"><tspan class="muted">. </tspan><tspan class="key">LeetCode</tspan><tspan class="muted">:</tspan><tspan class="muted"> ..................................... </tspan><tspan class="value">eat_n_code</tspan></tspan>
+<tspan x="340" y="434"><tspan class="fg">- GitHub Stats </tspan><tspan class="muted">─────────────────────────────────────────────</tspan></tspan>
+<tspan x="340" y="454"><tspan class="muted">. </tspan><tspan class="key">Repos</tspan><tspan class="muted">:</tspan><tspan class="muted"> ...... </tspan><tspan class="value" id="repo_data">6</tspan><tspan class="muted"> {</tspan><tspan class="key">Contributed</tspan><tspan class="muted">: </tspan><tspan class="value" id="contrib_data">6</tspan><tspan class="muted">}</tspan><tspan class="muted"> | </tspan><tspan class="key">Stars</tspan><tspan class="muted">:</tspan><tspan class="muted"> .............. </tspan><tspan class="value" id="star_data">3</tspan></tspan>
+<tspan x="340" y="474"><tspan class="muted">. </tspan><tspan class="key">Commits</tspan><tspan class="muted">:</tspan><tspan class="muted"> ................... </tspan><tspan class="value" id="commit_data">150</tspan><tspan class="muted"> | </tspan><tspan class="key">Followers</tspan><tspan class="muted">:</tspan><tspan class="muted"> .......... </tspan><tspan class="value" id="follower_data">8</tspan></tspan>
+<tspan x="340" y="494"><tspan class="muted">. </tspan><tspan class="key">Lines of Code on GitHub</tspan><tspan class="muted">:</tspan><tspan class="muted"> ........ </tspan><tspan class="value" id="loc_data">14,799</tspan><tspan class="muted"> (</tspan><tspan class="plus">+</tspan><tspan class="plus" id="loc_add">17,917</tspan><tspan class="muted">, </tspan><tspan class="minus">-</tspan><tspan class="minus" id="loc_del">3,118</tspan><tspan class="muted">)</tspan></tspan>
+</text>
 </svg>
