@@ -62,6 +62,13 @@ class BuildPanelTests(unittest.TestCase):
         self.assertGreater(text_top - build_panel.FONT_SIZE, art_bottom)
         self.assertGreater(height, text_top + (text_rows - 1) * build_panel.LINE_HEIGHT)
 
+    def test_plate_section_fits_above_the_fold(self):
+        for art_path in build_panel.ART.values():
+            rows = len((ROOT / art_path).read_text(encoding="utf-8").splitlines())
+            text_top, _ = build_panel.layout(rows, 1)
+            section = text_top - build_panel.FONT_SIZE - build_panel.SECTION_GAP
+            self.assertLessEqual(section, build_panel.ART_SECTION_MAX_HEIGHT, art_path)
+
     def test_panel_stays_narrow_enough_for_github(self):
         # GitHub's README column is ~846px; anything wider gets shrunk.
         self.assertLess(build_panel.PANEL_WIDTH, 846)
