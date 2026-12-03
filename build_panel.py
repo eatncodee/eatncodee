@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the profile panel SVGs: artwork on the left, a fixed-width terminal grid on the right.
+"""Render the profile panel SVGs: artwork on top, a fixed-width terminal grid below.
 
 Edit the content below and run `python build_panel.py` to re-render both themes.
 The artwork comes from art/ (see make_art.py). The stats already in the SVGs are
@@ -22,18 +22,20 @@ from xml.sax.saxutils import escape
 WIDTH = 60
 FONT_SIZE = 16
 LINE_HEIGHT = 20
-FIRST_LINE_Y = 34
-PANEL_HEIGHT = 530
+PADDING = 24
+SECTION_GAP = 24
 
-ART_X = 24
-ART_FONT_SIZE = 8
-ART_LINE_HEIGHT = 9.6
+# The artwork sits above the text rather than beside it: GitHub scales README
+# images down to its ~846px column, and side by side everything became tiny.
+# Keep the panel narrow so it is shown at (or above) full size.
+TEXT_X = PADDING
+PANEL_WIDTH = 2 * PADDING + round(WIDTH * FONT_SIZE * 0.6)
+
 # Widest line in art/*.txt; tests fail if the artwork outgrows it.
 ART_COLUMNS = 88
-# 0.6em is the widest advance among common monospace fonts, so the text column
-# starts clear of the artwork whichever font the viewer has.
-TEXT_X = ART_X + round(ART_COLUMNS * ART_FONT_SIZE * 0.6) + 28
-PANEL_WIDTH = TEXT_X + round(WIDTH * FONT_SIZE * 0.6) + 24
+# Sized so the widest art line spans exactly the text grid's width.
+ART_FONT_SIZE = round(WIDTH * FONT_SIZE / ART_COLUMNS, 1)
+ART_LINE_HEIGHT = round(ART_FONT_SIZE * 1.2, 2)
 
 THEMES = {
     Path("dark_mode.svg"): (
@@ -210,10 +212,17 @@ def render_line(line: Line, y: int) -> str:
     return f'<tspan x="{TEXT_X}" y="{y}">{"".join(parts)}</tspan>'
 
 
+def layout(art_rows: int, text_rows: int) -> tuple[float, float]:
+    """Return the first text baseline and the panel height."""
+    text_top = PADDING + art_rows * ART_LINE_HEIGHT + SECTION_GAP + FONT_SIZE
+    height = text_top + (text_rows - 1) * LINE_HEIGHT + PADDING
+    return text_top, round(height)
+
+
 def render_art(art: list[str]) -> str:
-    first_y = (PANEL_HEIGHT - len(art) * ART_LINE_HEIGHT) / 2 + ART_LINE_HEIGHT * 0.8
+    first_y = PADDING + ART_LINE_HEIGHT * 0.8
     spans = "\n".join(
-        f'<tspan x="{ART_X}" y="{first_y + index * ART_LINE_HEIGHT:.1f}">{escape(line)}</tspan>'
+        f'<tspan x="{TEXT_X}" y="{first_y + index * ART_LINE_HEIGHT:.1f}">{escape(line)}</tspan>'
         for index, line in enumerate(art) if line
     )
     return f'<text class="fg" font-size="{ART_FONT_SIZE}">\n{spans}\n</text>'
@@ -221,17 +230,18 @@ def render_art(art: list[str]) -> str:
 
 def render_svg(style: str, art: list[str], stats: dict[str, int], today: date) -> str:
     lines = build_lines(stats, today)
+    text_top, height = layout(len(art), len(lines))
     body = "\n".join(
-        render_line(line, FIRST_LINE_Y + index * LINE_HEIGHT)
+        render_line(line, round(text_top + index * LINE_HEIGHT))
         for index, line in enumerate(lines) if line
     )
     return (
         "<?xml version='1.0' encoding='utf-8'?>\n"
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{PANEL_WIDTH}" height="{PANEL_HEIGHT}" '
-        f'viewBox="0 0 {PANEL_WIDTH} {PANEL_HEIGHT}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{PANEL_WIDTH}" height="{height}" '
+        f'viewBox="0 0 {PANEL_WIDTH} {height}" '
         f"font-family=\"Consolas, 'Courier New', monospace\" font-size=\"{FONT_SIZE}\">\n"
         f"<style>\n{style}\ntext,tspan{{white-space:pre}}\n</style>\n"
-        f'<rect class="bg" width="{PANEL_WIDTH}" height="{PANEL_HEIGHT}" rx="16" />\n'
+        f'<rect class="bg" width="{PANEL_WIDTH}" height="{height}" rx="16" />\n'
         f"{render_art(art)}\n"
         f'<text class="fg">\n{body}\n</text>\n'
         "</svg>\n"

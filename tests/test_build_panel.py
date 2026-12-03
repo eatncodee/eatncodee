@@ -48,11 +48,23 @@ class BuildPanelTests(unittest.TestCase):
         self.assertEqual(build_panel.read_stats(svg), LARGE)
         self.assertIn("a&amp;b &lt;plate&gt;", svg)
 
-    def test_artwork_fits_beside_the_text(self):
+    def test_artwork_fits_the_panel_width(self):
         for art_path in build_panel.ART.values():
             art = (ROOT / art_path).read_text(encoding="utf-8").splitlines()
             self.assertLessEqual(max(map(len, art)), build_panel.ART_COLUMNS, art_path)
-            self.assertLessEqual(len(art) * build_panel.ART_LINE_HEIGHT, build_panel.PANEL_HEIGHT - 20)
+        art_width = build_panel.ART_COLUMNS * build_panel.ART_FONT_SIZE * 0.6
+        self.assertLessEqual(art_width, build_panel.PANEL_WIDTH - 2 * build_panel.PADDING + 1)
+
+    def test_text_starts_below_the_artwork(self):
+        art_rows, text_rows = 45, 25
+        text_top, height = build_panel.layout(art_rows, text_rows)
+        art_bottom = build_panel.PADDING + art_rows * build_panel.ART_LINE_HEIGHT
+        self.assertGreater(text_top - build_panel.FONT_SIZE, art_bottom)
+        self.assertGreater(height, text_top + (text_rows - 1) * build_panel.LINE_HEIGHT)
+
+    def test_panel_stays_narrow_enough_for_github(self):
+        # GitHub's README column is ~846px; anything wider gets shrunk.
+        self.assertLess(build_panel.PANEL_WIDTH, 846)
 
     def test_committed_artwork_matches_generator(self):
         for theme in make_art.SHADES:
