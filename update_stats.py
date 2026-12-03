@@ -8,8 +8,9 @@ import os
 import time
 import urllib.error
 import urllib.request
-import xml.etree.ElementTree as ET
 from pathlib import Path
+
+from build_panel import write_panels
 
 
 LOGIN = "eatncodee"
@@ -17,9 +18,6 @@ API_URL = "https://api.github.com/graphql"
 REST_URL = "https://api.github.com"
 TOKEN = os.environ.get("GH_STATS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 CACHE_PATH = Path("stats_cache.json")
-SVG_PATHS = (Path("dark_mode.svg"), Path("light_mode.svg"))
-SVG_NS = "http://www.w3.org/2000/svg"
-ET.register_namespace("", SVG_NS)
 
 
 def graphql(query: str, variables: dict) -> dict:
@@ -229,21 +227,9 @@ def collect_stats() -> dict[str, int]:
     }
 
 
-def update_svg(path: Path, stats: dict[str, int]) -> None:
-    tree = ET.parse(path)
-    root = tree.getroot()
-    for element_id, value in stats.items():
-        element = root.find(f".//*[@id='{element_id}']")
-        if element is None:
-            raise RuntimeError(f"SVG element id not found: {element_id} in {path}")
-        element.text = f"{value:,}"
-    tree.write(path, encoding="utf-8", xml_declaration=True)
-
-
 def main() -> None:
     stats = collect_stats()
-    for path in SVG_PATHS:
-        update_svg(path, stats)
+    write_panels(stats)
     print("Updated public GitHub stats:", json.dumps(stats, sort_keys=True))
 
 
