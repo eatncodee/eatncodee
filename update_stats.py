@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Refresh profile SVG metrics from public GitHub repositories."""
+"""Refresh profile SVG metrics from every repository the stats token can read."""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
@@ -15,7 +16,6 @@ from build_panel import write_panels
 
 LOGIN = "eatncodee"
 API_URL = "https://api.github.com/graphql"
-REST_URL = "https://api.github.com"
 TOKEN = os.environ.get("GH_STATS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 CACHE_PATH = Path("stats_cache.json")
 
@@ -60,35 +60,31 @@ def graphql(query: str, variables: dict) -> dict:
     raise RuntimeError("GitHub API retry limit reached")
 
 
-def public_rest(path: str) -> dict | list:
-    """Read public account/repository metadata without the Actions token."""
-    request = urllib.request.Request(
-        f"{REST_URL}{path}",
-        headers={
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "eatncodee-profile-stats",
-        },
-    )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read())
+ACCOUNT_QUERY = """
+query($login: String!, $cursor: String) {
+  user(login: $login) {
+    followers { totalCount }
+    repositories(first: 100, after: $cursor, ownerAffiliations: [OWNER]) {
+      totalCount
+      nodes { stargazerCount }
+      pageInfo { endCursor hasNextPage }
+    }
+  }
+}
+"""
 
 
-def public_account_stats() -> tuple[int, int, int]:
-    """Return public follower count, owned public repo count, and total stars."""
-    account = public_rest(f"/users/{LOGIN}")
-    repos: list[dict] = []
-    page = 1
+def account_stats() -> tuple[int, int, int]:
+    """Return follower count, owned repo count (private included), and total stars."""
+    cursor = None
+    stars = 0
     while True:
-        batch = public_rest(f"/users/{LOGIN}/repos?type=owner&per_page=100&page={page}")
-        repos.extend(batch)
-        if len(batch) < 100:
-            break
-        page += 1
-    return (
-        account["followers"],
-        len(repos),
-        sum(repo["stargazers_count"] for repo in repos),
-    )
+        user = graphql(ACCOUNT_QUERY, {"login": LOGIN, "cursor": cursor})["user"]
+        connection = user["repositories"]
+        stars += sum(node["stargazerCount"] for node in connection["nodes"])
+        if not connection["pageInfo"]["hasNextPage"]:
+            return user["followers"]["totalCount"], connection["totalCount"], stars
+        cursor = connection["pageInfo"]["endCursor"]
 
 
 REPOSITORIES_QUERY = """
@@ -96,7 +92,7 @@ query($login: String!, $cursor: String) {
   user(login: $login) {
     repositories(first: 100, after: $cursor,
       ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER],
-      privacy: PUBLIC, orderBy: {field: UPDATED_AT, direction: DESC}) {
+      orderBy: {field: UPDATED_AT, direction: DESC}) {
       edges {
         node {
           nameWithOwner
@@ -136,7 +132,7 @@ query($owner: String!, $name: String!, $cursor: String) {
 """
 
 
-def list_public_repositories() -> list[dict]:
+def list_repositories() -> list[dict]:
     cursor = None
     repos: list[dict] = []
     while True:
@@ -180,8 +176,8 @@ def authored_history(repo: dict) -> dict[str, int]:
 
 
 def collect_stats() -> dict[str, int]:
-    repos = list_public_repositories()
-    followers, owned_repos, owned_stars = public_account_stats()
+    repos = list_repositories()
+    followers, owned_repos, owned_stars = account_stats()
     cache = json.loads(CACHE_PATH.read_text()) if CACHE_PATH.exists() else {}
     next_cache = {}
     contributed_repos = 0
@@ -189,11 +185,16 @@ def collect_stats() -> dict[str, int]:
 
     for repo in repos:
         name = repo["nameWithOwner"]
+        # stats_cache.json is committed to this public repo, so private repo
+        # and branch names must never be written to it; store hashes instead.
+        cache_key = hashlib.sha256(name.encode()).hexdigest()[:16]
         branch = repo.get("defaultBranchRef")
         target = branch and branch.get("target")
         branch_name = branch and branch.get("name")
+        if branch_name:
+            branch_name = hashlib.sha256(branch_name.encode()).hexdigest()[:16]
         branch_commits = target["history"]["totalCount"] if target else 0
-        previous = cache.get(name)
+        previous = cache.get(cache_key)
         if (
             previous
             and previous.get("branch_name") == branch_name
@@ -202,7 +203,7 @@ def collect_stats() -> dict[str, int]:
             counts = previous["counts"]
         else:
             counts = authored_history(repo)
-        next_cache[name] = {
+        next_cache[cache_key] = {
             "branch_name": branch_name,
             "branch_commits": branch_commits,
             "counts": counts,
@@ -230,7 +231,7 @@ def collect_stats() -> dict[str, int]:
 def main() -> None:
     stats = collect_stats()
     write_panels(stats)
-    print("Updated public GitHub stats:", json.dumps(stats, sort_keys=True))
+    print("Updated GitHub stats:", json.dumps(stats, sort_keys=True))
 
 
 if __name__ == "__main__":
