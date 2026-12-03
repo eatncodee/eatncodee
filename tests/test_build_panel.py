@@ -1,6 +1,8 @@
+import os
 import sys
 import unittest
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -15,12 +17,15 @@ LARGE = {
     "repo_data": 120, "contrib_data": 245, "star_data": 4321, "commit_data": 25000,
     "follower_data": 1500, "loc_data": 1234567, "loc_add": 2345678, "loc_del": 111111,
 }
+TODAY = date(2026, 12, 4)
+BORN = date(2000, 3, 15)  # fictional; the real date lives only in .env / secrets
+os.environ["BIRTH_DATE"] = BORN.isoformat()
 
 
 class BuildPanelTests(unittest.TestCase):
     def test_every_line_fills_the_grid(self):
         for stats in (SMALL, LARGE):
-            for line in build_panel.build_lines(stats):
+            for line in build_panel.build_lines(stats, TODAY):
                 if line and line != [("muted", ".")]:
                     self.assertEqual(build_panel.line_length(line), build_panel.WIDTH, line)
 
@@ -37,10 +42,27 @@ class BuildPanelTests(unittest.TestCase):
 
     def test_rendered_svg_is_valid_and_round_trips_stats(self):
         portrait = '<text x="24" y="30" class="fg" font-size="10">\n<tspan>a&amp;b</tspan>\n</text>'
-        svg = build_panel.render_svg(".bg{}", portrait, LARGE)
+        svg = build_panel.render_svg(".bg{}", portrait, LARGE, TODAY)
         ET.fromstring(svg.split("\n", 1)[1])
         self.assertEqual(build_panel.read_stats(svg), LARGE)
         self.assertEqual(build_panel.read_portrait(svg), portrait)
+
+    def test_uptime_borrows_days_from_previous_month(self):
+        self.assertEqual(build_panel.uptime(TODAY, BORN), "26 years, 8 months, 19 days")
+
+    def test_uptime_on_birthday(self):
+        self.assertEqual(build_panel.uptime(date(2026, 3, 15), BORN), "26 years, 0 months, 0 days")
+
+    def test_uptime_borrows_across_new_year(self):
+        self.assertEqual(build_panel.uptime(date(2027, 1, 4), BORN), "26 years, 9 months, 20 days")
+
+    def test_uptime_uses_singular_units(self):
+        self.assertEqual(build_panel.uptime(date(2026, 4, 16), BORN), "26 years, 1 month, 1 day")
+
+    def test_uptime_row_is_rendered(self):
+        text = "".join(s[1] for line in build_panel.build_lines(SMALL, TODAY) for s in line)
+        self.assertIn("Uptime", text)
+        self.assertIn("26 years, 8 months, 19 days", text)
 
 
 if __name__ == "__main__":

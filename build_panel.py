@@ -7,8 +7,13 @@ The stats already in the SVGs are kept; `update_stats.py` passes fresh ones.
 
 from __future__ import annotations
 
+import calendar
+import os
 import re
+from datetime import date, datetime
 from pathlib import Path
+from typing import Callable
+from zoneinfo import ZoneInfo
 from xml.sax.saxutils import escape
 
 # Alignment relies on every line being exactly this many characters, so the
@@ -34,11 +39,49 @@ THEMES = {
 
 TITLE = "rudraksh@build"
 
+
+def birth_date() -> date:
+    """Read BIRTH_DATE (YYYY-MM-DD) from the environment, falling back to .env."""
+    # Kept out of this public repo on purpose: CI passes it from a repo secret.
+    value = os.environ.get("BIRTH_DATE")
+    env_file = Path(".env")
+    if not value and env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            key, _, raw = line.partition("=")
+            if key.strip() == "BIRTH_DATE":
+                value = raw.strip().strip("'\"")
+    if not value:
+        raise RuntimeError("BIRTH_DATE is not set; add it to .env or the environment")
+    return date.fromisoformat(value)
+
+
+def plural(count: int, unit: str) -> str:
+    return f"{count} {unit}{'' if count == 1 else 's'}"
+
+
+def uptime(today: date, born: date | None = None) -> str:
+    born = born or birth_date()
+    years = today.year - born.year
+    months = today.month - born.month
+    days = today.day - born.day
+    if days < 0:
+        months -= 1
+        previous_month = today.month - 1 or 12
+        previous_year = today.year if today.month > 1 else today.year - 1
+        days += calendar.monthrange(previous_year, previous_month)[1]
+    if months < 0:
+        years -= 1
+        months += 12
+    return f"{plural(years, 'year')}, {plural(months, 'month')}, {plural(days, 'day')}"
+
+
 # Each section is a list of groups; groups are separated by a lone "." line.
-SECTIONS: list[tuple[str | None, list[list[tuple[str, str]]]]] = [
+# A value may be a function of today's date, re-evaluated on every render.
+SECTIONS: list[tuple[str | None, list[list[tuple[str, str | Callable[[date], str]]]]]] = [
     (None, [
         [
             ("OS", "Linux, Windows"),
+            ("Uptime", uptime),
             ("Role", "AI SDE"),
             ("Building", "Backend, infra and AI pipelines"),
             ("IDE", "Antigravity, Cursor, T3 Code"),
@@ -131,7 +174,7 @@ def stats_lines(stats: dict[str, int]) -> list[Line]:
     return [repos, commits, loc]
 
 
-def build_lines(stats: dict[str, int]) -> list[Line]:
+def build_lines(stats: dict[str, int], today: date) -> list[Line]:
     lines: list[Line] = [rule(TITLE)]
     for heading, groups in SECTIONS:
         if heading:
@@ -139,7 +182,8 @@ def build_lines(stats: dict[str, int]) -> list[Line]:
         for index, group in enumerate(groups):
             if index:
                 lines.append([("muted", ".")])
-            lines += [row(key, value) for key, value in group]
+            lines += [row(key, value(today) if callable(value) else value)
+                      for key, value in group]
     lines += [[], rule("- GitHub Stats")] + stats_lines(stats)
     return lines
 
@@ -153,8 +197,8 @@ def render_line(line: Line, y: int) -> str:
     return f'<tspan x="{TEXT_X}" y="{y}">{"".join(parts)}</tspan>'
 
 
-def render_svg(style: str, portrait: str, stats: dict[str, int]) -> str:
-    lines = build_lines(stats)
+def render_svg(style: str, portrait: str, stats: dict[str, int], today: date) -> str:
+    lines = build_lines(stats, today)
     body = "\n".join(
         render_line(line, FIRST_LINE_Y + index * LINE_HEIGHT)
         for index, line in enumerate(lines) if line
@@ -192,11 +236,16 @@ def read_stats(svg: str) -> dict[str, int]:
     return stats
 
 
-def write_panels(stats: dict[str, int] | None = None) -> None:
+def today_ist() -> date:
+    return datetime.now(ZoneInfo("Asia/Kolkata")).date()
+
+
+def write_panels(stats: dict[str, int] | None = None, today: date | None = None) -> None:
+    today = today or today_ist()
     for path, style in THEMES.items():
         current = path.read_text(encoding="utf-8")
         values = stats if stats is not None else read_stats(current)
-        path.write_text(render_svg(style, read_portrait(current), values), encoding="utf-8")
+        path.write_text(render_svg(style, read_portrait(current), values, today), encoding="utf-8")
 
 
 if __name__ == "__main__":
