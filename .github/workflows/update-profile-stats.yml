@@ -26,7 +26,10 @@ jobs:
 
       - name: Refresh public GitHub stats
         env:
-          GH_STATS_TOKEN: ${{ github.token }}
+          # The built-in Actions token can only see this repo, so private and
+          # org repos need a personal token with repo + read:org scopes.
+          GH_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          BIRTH_DATE: ${{ secrets.BIRTH_DATE }}
         run: python update_stats.py
 
       - name: Publish a cache-busted profile panel
