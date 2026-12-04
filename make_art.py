@@ -16,6 +16,8 @@ ART_DIR = Path("art")
 # halved to keep the plate round.
 ASPECT = 2.0
 RIM_OUT, RIM_IN, WELL = 17.2, 14.6, 13.9
+GROOVE = (15.85, 16.2)   # engraved line splitting the rim into two bands
+DOTS = (12.95, 13.55)    # dotted ring around the well
 
 # Dense glyphs read as bright on the dark theme and as dark on the light one,
 # so the light theme uses the ramp reversed to keep the lit side bright.
@@ -62,11 +64,16 @@ def plate(shades: str) -> tuple[list[str], int]:
             d = math.hypot((x - cx) / ASPECT, y - cy)
             light = (math.cos(math.atan2(y - cy, (x - cx) / ASPECT) + 2.4) + 1) / 2
             if RIM_IN < d <= RIM_OUT:
-                band = (d - RIM_IN) / (RIM_OUT - RIM_IN)
-                bevel = 1 - abs(band - 0.45) * 1.6
-                v = 0.15 + 0.85 * (0.55 * light + 0.45 * bevel)
+                if GROOVE[0] < d <= GROOVE[1]:
+                    continue
+                outer = d > GROOVE[1]
+                lo, hi = (GROOVE[1], RIM_OUT) if outer else (RIM_IN, GROOVE[0])
+                bevel = 1 - abs((d - lo) / (hi - lo) - 0.5) * 1.6
+                v = (0.15 if outer else 0.05) + 0.85 * (0.55 * light + 0.45 * bevel)
                 grid[y][x] = shades[max(0, min(len(shades) - 1, int(v * len(shades))))]
             elif WELL < d <= RIM_IN and light < 0.5:
+                grid[y][x] = "."
+            elif DOTS[0] < d <= DOTS[1] and (x + y) % 2 == 0:
                 grid[y][x] = "."
 
     wordmark = EAT + ["", "{ n }", ""] + CODEE
@@ -82,9 +89,12 @@ def plate(shades: str) -> tuple[list[str], int]:
 
 def with_cutlery(rows: list[str], width: int) -> list[str]:
     height = len(rows)
-    fork = ["| | | |"] * 3 + ["\\_____/"] + ["  | |"] * (height - 11) + ["  \\_/"]
-    knife = (["  _", " / |", "/  |", "|  |", "|  |", "|  |", "\\  |"]
-             + [" | |"] * (height - 14) + [" \\_/"])
+    # Both handles start on the same row so the cutlery reads as a matched set.
+    handle = ["/   \\"] + ["| : |"] * 12 + ["\\___/"]
+    fork = ([" | | | |"] * 4 + [" \\_____/"] + ["   | |"] * 10 + ["   |=|"]
+            + ["  " + line for line in handle])
+    knife = (["  _", " / |", "/  |"] + ["|  |"] * 7 + ["\\  |"] + [" | |"] * 4
+             + [" |=|"] + handle)
     out = []
     for i, row in enumerate(rows):
         f = fork[i - 3] if 0 <= i - 3 < len(fork) else ""

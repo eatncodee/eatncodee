@@ -13,12 +13,12 @@ import make_art  # noqa: E402
 
 SMALL = {
     "repo_data": 6, "contrib_data": 6, "star_data": 3, "commit_data": 150,
-    "follower_data": 8, "loc_data": 14799, "loc_add": 17917, "loc_del": 3118,
+    "follower_data": 8, "starred_data": 18, "following_data": 7, "loc_data": 14799, "loc_add": 17917, "loc_del": 3118,
     "lc_all": 541, "lc_easy": 197, "lc_medium": 316, "lc_hard": 28,
 }
 LARGE = {
     "repo_data": 120, "contrib_data": 245, "star_data": 4321, "commit_data": 25000,
-    "follower_data": 1500, "loc_data": 1234567, "loc_add": 2345678, "loc_del": 111111,
+    "follower_data": 1500, "starred_data": 2500, "following_data": 900, "loc_data": 1234567, "loc_add": 2345678, "loc_del": 111111,
     "lc_all": 3210, "lc_easy": 900, "lc_medium": 1800, "lc_hard": 510,
 }
 TODAY = date(2026, 12, 4)
@@ -35,8 +35,8 @@ class BuildPanelTests(unittest.TestCase):
 
     def test_stats_pipes_stay_in_one_column(self):
         for stats in (SMALL, LARGE):
-            repos, commits, _ = build_panel.stats_lines(stats)
-            for line in (repos, commits):
+            repos, commits, starred, _ = build_panel.stats_lines(stats)
+            for line in (repos, commits, starred):
                 text = "".join(segment[1] for segment in line)
                 self.assertEqual(text.index(" | "), build_panel.STATS_PIPE_COLUMN)
 
@@ -75,6 +75,18 @@ class BuildPanelTests(unittest.TestCase):
         grid_width = build_panel.WIDTH * build_panel.FONT_SIZE * 0.6
         self.assertGreaterEqual(build_panel.TEXT_X, build_panel.PADDING)
         self.assertLessEqual(build_panel.TEXT_X + grid_width, build_panel.PANEL_WIDTH - build_panel.PADDING + 1)
+
+    def test_artwork_colour_regions(self):
+        art = (ROOT / "art" / "dish_dark.txt").read_text(encoding="utf-8").splitlines()
+        rows = len(art)
+        cls = lambda r, c: build_panel.art_class(art[r][c], art[r], r, c, rows)
+        word_row = next(r for r, line in enumerate(art) if "█" in line)
+        self.assertEqual(cls(word_row, art[word_row].index("█")), "key")
+        fork_row = next(r for r, line in enumerate(art) if line.startswith(" | | | |"))
+        self.assertEqual(cls(fork_row, 1), "value")
+        rim_col = next(c for c in build_panel.PLATE_COLUMNS if art[fork_row][c] in "@%#*+=-:")
+        self.assertEqual(cls(fork_row, rim_col), "")
+        self.assertEqual(cls(0, art[0].index("(")), "dim")
 
     def test_panel_stays_narrow_enough_for_github(self):
         # GitHub's README column is ~846px; anything wider gets shrunk.

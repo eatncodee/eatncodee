@@ -25,7 +25,7 @@ class LeetCodeTests(unittest.TestCase):
 
     def test_failure_keeps_previous_counts(self):
         ids = {"repo_data": 1, "contrib_data": 1, "star_data": 1, "commit_data": 1,
-               "follower_data": 1, "loc_data": 1, "loc_add": 1, "loc_del": 0,
+               "follower_data": 1, "starred_data": 1, "following_data": 1, "loc_data": 1, "loc_add": 1, "loc_del": 0,
                "lc_all": 500, "lc_easy": 1, "lc_medium": 2, "lc_hard": 3}
         svg = "".join(f'<tspan id="{key}">{value}</tspan>' for key, value in ids.items())
         with tempfile.TemporaryDirectory() as tmp:
