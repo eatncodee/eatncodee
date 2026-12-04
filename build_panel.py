@@ -115,7 +115,7 @@ SECTIONS: list[tuple[str | None, list[list[tuple[str, str | Callable[[date], str
         ],
         [
             ("Status", "Shipping"),
-            ("Focus", "Always learning, always building"),
+            ("Focus", "Always Learning, Always Building"),
             ("Stack", "Decided by the problem, not the trend"),
         ],
     ]),
