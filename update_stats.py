@@ -11,7 +11,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from build_panel import write_panels
+from build_panel import THEMES, read_stats, write_panels
 
 
 LOGIN = "eatncodee"
@@ -228,8 +228,55 @@ def collect_stats() -> dict[str, int]:
     }
 
 
+LEETCODE_USER = "eat_n_code"
+LEETCODE_QUERY = """
+query($username: String!) {
+  matchedUser(username: $username) {
+    submitStatsGlobal { acSubmissionNum { difficulty count } }
+  }
+}
+"""
+LEETCODE_KEYS = {"All": "lc_all", "Easy": "lc_easy", "Medium": "lc_medium", "Hard": "lc_hard"}
+
+
+def parse_leetcode(payload: dict) -> dict[str, int]:
+    user = (payload.get("data") or {}).get("matchedUser")
+    if not user:
+        raise RuntimeError("LeetCode user not found in response")
+    counts = {row["difficulty"]: row["count"] for row in user["submitStatsGlobal"]["acSubmissionNum"]}
+    return {key: counts[difficulty] for difficulty, key in LEETCODE_KEYS.items()}
+
+
+def fetch_leetcode() -> dict[str, int]:
+    payload = json.dumps({"query": LEETCODE_QUERY, "variables": {"username": LEETCODE_USER}}).encode()
+    request = urllib.request.Request(
+        "https://leetcode.com/graphql",
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Referer": "https://leetcode.com",
+            "User-Agent": "eatncodee-profile-stats",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return parse_leetcode(json.loads(response.read()))
+
+
+def leetcode_stats() -> dict[str, int]:
+    """Live LeetCode counts, or the ones already in the panel if LeetCode fails."""
+    # LeetCode is an unofficial API that sometimes rejects CI traffic; a failure
+    # there must not stop the GitHub stats from refreshing.
+    try:
+        return fetch_leetcode()
+    except Exception as error:  # noqa: BLE001
+        print(f"LeetCode fetch failed, keeping previous counts: {error}")
+        current = read_stats(next(iter(THEMES)).read_text(encoding="utf-8"))
+        return {key: current[key] for key in LEETCODE_KEYS.values()}
+
+
 def main() -> None:
-    stats = collect_stats()
+    stats = collect_stats() | leetcode_stats()
     write_panels(stats)
     print("Updated GitHub stats:", json.dumps(stats, sort_keys=True))
 
