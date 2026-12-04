@@ -107,20 +107,21 @@ SECTIONS: list[tuple[str | None, list[list[tuple[str, str | Callable[[date], str
             ("OS", "Linux, Windows"),
             ("Uptime", uptime),
             ("Role", "AI SDE"),
-            ("Building", "Backend, infra and AI pipelines"),
-            ("IDE", "Antigravity, Cursor, T3 Code"),
-            ("Agentic tools", "Claude Code, Codex, Devin"),
+            ("Kernel", "Backend engineering, Applied AI"),
         ],
         [
             ("Languages.Programming", "Python, TypeScript, JavaScript"),
             ("Languages.Human", "English, Hindi, Punjabi"),
         ],
         [
+            ("Status", "Shipping"),
+            ("Focus", "Always learning, always building"),
             ("Stack", "Decided by the problem, not the trend"),
         ],
     ]),
-    ("Experience", [[
-        ("Internships", "Trovex · GyanX · WittingAI · SHODH"),
+    ("Work", [[
+        ("Now", "Trovex AI"),
+        ("Before", "GyanX · WittingAI · SHODH"),
     ]]),
     ("Contact", [[
         ("Email", "rudrakshgulati5@gmail.com"),
@@ -132,6 +133,7 @@ SECTIONS: list[tuple[str | None, list[list[tuple[str, str | Callable[[date], str
 STAT_IDS = (
     "repo_data", "contrib_data", "star_data", "commit_data",
     "follower_data", "loc_data", "loc_add", "loc_del",
+    "lc_all", "lc_easy", "lc_medium", "lc_hard",
 )
 
 # Character column where " | " starts on the two-column stats rows.
@@ -198,6 +200,17 @@ def stats_lines(stats: dict[str, int]) -> list[Line]:
     return [repos, commits, loc]
 
 
+def leetcode_line(stats: dict[str, int]) -> Line:
+    return pad_to(
+        [("muted", ". "), ("key", "Solved"), ("muted", ":"), stat(stats, "lc_all"),
+         ("muted", " ("), ("key", "Easy"), ("muted", " "), stat(stats, "lc_easy"),
+         ("muted", " · "), ("key", "Medium"), ("muted", " "), stat(stats, "lc_medium"),
+         ("muted", " · "), ("key", "Hard"), ("muted", " "), stat(stats, "lc_hard"),
+         ("muted", ")")],
+        WIDTH, 3,
+    )
+
+
 def build_lines(stats: dict[str, int], today: date) -> list[Line]:
     lines: list[Line] = [rule(TITLE)]
     for heading, groups in SECTIONS:
@@ -209,6 +222,7 @@ def build_lines(stats: dict[str, int], today: date) -> list[Line]:
             lines += [row(key, value(today) if callable(value) else value)
                       for key, value in group]
     lines += [[], rule("- GitHub Stats")] + stats_lines(stats)
+    lines += [[], rule("- LeetCode"), leetcode_line(stats)]
     return lines
 
 

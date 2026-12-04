@@ -14,10 +14,12 @@ import make_art  # noqa: E402
 SMALL = {
     "repo_data": 6, "contrib_data": 6, "star_data": 3, "commit_data": 150,
     "follower_data": 8, "loc_data": 14799, "loc_add": 17917, "loc_del": 3118,
+    "lc_all": 541, "lc_easy": 197, "lc_medium": 316, "lc_hard": 28,
 }
 LARGE = {
     "repo_data": 120, "contrib_data": 245, "star_data": 4321, "commit_data": 25000,
     "follower_data": 1500, "loc_data": 1234567, "loc_add": 2345678, "loc_del": 111111,
+    "lc_all": 3210, "lc_easy": 900, "lc_medium": 1800, "lc_hard": 510,
 }
 TODAY = date(2026, 12, 4)
 BORN = date(2000, 3, 15)  # fictional; the real date lives only in .env / secrets
