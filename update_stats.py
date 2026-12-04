@@ -64,6 +64,8 @@ ACCOUNT_QUERY = """
 query($login: String!, $cursor: String) {
   user(login: $login) {
     followers { totalCount }
+    following { totalCount }
+    starredRepositories { totalCount }
     repositories(first: 100, after: $cursor, ownerAffiliations: [OWNER]) {
       totalCount
       nodes { stargazerCount }
@@ -74,8 +76,8 @@ query($login: String!, $cursor: String) {
 """
 
 
-def account_stats() -> tuple[int, int, int]:
-    """Return follower count, owned repo count (private included), and total stars."""
+def account_stats() -> tuple[int, int, int, int, int]:
+    """Return followers, owned repos (private included), stars received, repos starred, following."""
     cursor = None
     stars = 0
     while True:
@@ -83,7 +85,8 @@ def account_stats() -> tuple[int, int, int]:
         connection = user["repositories"]
         stars += sum(node["stargazerCount"] for node in connection["nodes"])
         if not connection["pageInfo"]["hasNextPage"]:
-            return user["followers"]["totalCount"], connection["totalCount"], stars
+            return (user["followers"]["totalCount"], connection["totalCount"], stars,
+                    user["starredRepositories"]["totalCount"], user["following"]["totalCount"])
         cursor = connection["pageInfo"]["endCursor"]
 
 
@@ -177,7 +180,7 @@ def authored_history(repo: dict) -> dict[str, int]:
 
 def collect_stats() -> dict[str, int]:
     repos = list_repositories()
-    followers, owned_repos, owned_stars = account_stats()
+    followers, owned_repos, owned_stars, starred, following = account_stats()
     cache = json.loads(CACHE_PATH.read_text()) if CACHE_PATH.exists() else {}
     next_cache = {}
     contributed_repos = 0
@@ -222,6 +225,8 @@ def collect_stats() -> dict[str, int]:
         "star_data": owned_stars,
         "commit_data": total_commits,
         "follower_data": followers,
+        "starred_data": starred,
+        "following_data": following,
         "loc_add": additions,
         "loc_del": deletions,
         "loc_data": additions - deletions,

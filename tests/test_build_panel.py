@@ -13,12 +13,12 @@ import make_art  # noqa: E402
 
 SMALL = {
     "repo_data": 6, "contrib_data": 6, "star_data": 3, "commit_data": 150,
-    "follower_data": 8, "loc_data": 14799, "loc_add": 17917, "loc_del": 3118,
+    "follower_data": 8, "starred_data": 18, "following_data": 7, "loc_data": 14799, "loc_add": 17917, "loc_del": 3118,
     "lc_all": 541, "lc_easy": 197, "lc_medium": 316, "lc_hard": 28,
 }
 LARGE = {
     "repo_data": 120, "contrib_data": 245, "star_data": 4321, "commit_data": 25000,
-    "follower_data": 1500, "loc_data": 1234567, "loc_add": 2345678, "loc_del": 111111,
+    "follower_data": 1500, "starred_data": 2500, "following_data": 900, "loc_data": 1234567, "loc_add": 2345678, "loc_del": 111111,
     "lc_all": 3210, "lc_easy": 900, "lc_medium": 1800, "lc_hard": 510,
 }
 TODAY = date(2026, 12, 4)
@@ -35,8 +35,8 @@ class BuildPanelTests(unittest.TestCase):
 
     def test_stats_pipes_stay_in_one_column(self):
         for stats in (SMALL, LARGE):
-            repos, commits, _ = build_panel.stats_lines(stats)
-            for line in (repos, commits):
+            repos, commits, starred, _ = build_panel.stats_lines(stats)
+            for line in (repos, commits, starred):
                 text = "".join(segment[1] for segment in line)
                 self.assertEqual(text.index(" | "), build_panel.STATS_PIPE_COLUMN)
 

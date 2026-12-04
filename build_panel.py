@@ -132,7 +132,7 @@ SECTIONS: list[tuple[str | None, list[list[tuple[str, str | Callable[[date], str
 
 STAT_IDS = (
     "repo_data", "contrib_data", "star_data", "commit_data",
-    "follower_data", "loc_data", "loc_add", "loc_del",
+    "follower_data", "starred_data", "following_data", "loc_data", "loc_add", "loc_del",
     "lc_all", "lc_easy", "lc_medium", "lc_hard",
 )
 
@@ -190,6 +190,10 @@ def stats_lines(stats: dict[str, int]) -> list[Line]:
         [("muted", ". "), ("key", "Commits"), ("muted", ":"), stat(stats, "commit_data")],
         [("key", "Followers"), ("muted", ":"), stat(stats, "follower_data")],
     )
+    starred = two_columns(
+        [("muted", ". "), ("key", "Starred"), ("muted", ":"), stat(stats, "starred_data")],
+        [("key", "Following"), ("muted", ":"), stat(stats, "following_data")],
+    )
     loc = pad_to(
         [("muted", ". "), ("key", "Lines of Code on GitHub"), ("muted", ":"),
          stat(stats, "loc_data"), ("muted", " ("), ("plus", "+"),
@@ -197,7 +201,7 @@ def stats_lines(stats: dict[str, int]) -> list[Line]:
          stat(stats, "loc_del", "minus"), ("muted", ")")],
         WIDTH, 3,
     )
-    return [repos, commits, loc]
+    return [repos, commits, starred, loc]
 
 
 def leetcode_line(stats: dict[str, int]) -> Line:
