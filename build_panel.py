@@ -17,6 +17,8 @@ from typing import Callable
 from zoneinfo import ZoneInfo
 from xml.sax.saxutils import escape
 
+import make_art
+
 # Alignment relies on every line being exactly this many characters, so the
 # layout holds in any monospace font the viewer happens to have.
 WIDTH = 60
@@ -37,7 +39,7 @@ PANEL_WIDTH = 2 * PADDING + CONTENT_WIDTH
 TEXT_X = PADDING + round((CONTENT_WIDTH - WIDTH * FONT_SIZE * 0.6) / 2)
 
 # Widest line in art/*.txt; tests fail if the artwork outgrows it.
-ART_COLUMNS = 88
+ART_COLUMNS = 89
 # Sized so the plate section (padding + art + gap) stays within
 # ART_SECTION_MAX_HEIGHT: shown at ~1.36x in GitHub's ~846px column, that keeps
 # the whole plate above the fold of a 1080p screen and the text on the next scroll.
@@ -49,11 +51,11 @@ ART_X = PADDING + round((CONTENT_WIDTH - ART_COLUMNS * ART_FONT_SIZE * 0.6) / 2)
 THEMES = {
     Path("dark_mode.svg"): (
         ".bg{fill:#161b22}.fg{fill:#c9d1d9}.key{fill:#ffa657}.value{fill:#a5d6ff}"
-        ".muted{fill:#616e7f}.plus{fill:#3fb950}.minus{fill:#f85149}"
+        ".muted{fill:#616e7f}.plus{fill:#3fb950}.minus{fill:#f85149}.dim{fill:#7d8590}"
     ),
     Path("light_mode.svg"): (
         ".bg{fill:#f6f8fa}.fg{fill:#24292f}.key{fill:#953800}.value{fill:#0a3069}"
-        ".muted{fill:#c2cfde}.plus{fill:#1a7f37}.minus{fill:#cf222e}"
+        ".muted{fill:#c2cfde}.plus{fill:#1a7f37}.minus{fill:#cf222e}.dim{fill:#8c959f}"
     ),
 }
 ART = {
@@ -246,10 +248,58 @@ def layout(art_rows: int, text_rows: int) -> tuple[float, float]:
     return text_top, round(height)
 
 
+WORDMARK_GLYPHS = set("█╗╔═║╚╝")
+# Columns before the plate hold the fork; columns after it hold the knife.
+PLATE_COLUMNS = range(make_art.FORK_GUTTER, make_art.FORK_GUTTER + make_art.plate("x")[1])
+
+
+def art_class(char: str, line: str, row: int, column: int, rows: int) -> str:
+    """Colour for one artwork character; the plate rim keeps the default colour."""
+    if char == " ":
+        return ""
+    if row < len(make_art.STEAM):
+        return "dim"
+    if row >= rows - 1:
+        return "dim"  # sign-off line
+    if row >= rows - 1 - len(make_art.CARD) - 1:
+        # Menu card: border glyphs dim, the words bright. The border rows use "'"
+        # too, so an apostrophe is only text on a row that has letters.
+        if char in "~*{}.-" or (char == "'" and not any(c.isalpha() for c in line)):
+            return "dim"
+        return "value"
+    if char in WORDMARK_GLYPHS:
+        return "key"
+    if column not in PLATE_COLUMNS:
+        return "value"  # fork and knife
+    if char in "{}n":
+        return "value"  # the { n } between EAT and CODEE
+    return ""
+
+
+def art_spans(line: str, row: int, rows: int) -> str:
+    parts, run, run_class = [], "", None
+    for column, char in enumerate(line):
+        cls = art_class(char, line, row, column, rows)
+        if char == " " and run_class is not None:
+            cls = run_class  # spaces join the current run instead of splitting it
+        if cls != run_class and run:
+            parts.append((run_class, run))
+            run = ""
+        run_class = cls
+        run += char
+    if run:
+        parts.append((run_class, run))
+    return "".join(
+        f'<tspan class="{cls}">{escape(text)}</tspan>' if cls else escape(text)
+        for cls, text in parts
+    )
+
+
 def render_art(art: list[str]) -> str:
     first_y = PADDING + ART_LINE_HEIGHT * 0.8
     spans = "\n".join(
-        f'<tspan x="{ART_X}" y="{first_y + index * ART_LINE_HEIGHT:.1f}">{escape(line)}</tspan>'
+        f'<tspan x="{ART_X}" y="{first_y + index * ART_LINE_HEIGHT:.1f}">'
+        f'{art_spans(line, index, len(art))}</tspan>'
         for index, line in enumerate(art) if line
     )
     return f'<text class="fg" font-size="{ART_FONT_SIZE}">\n{spans}\n</text>'

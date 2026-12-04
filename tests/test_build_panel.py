@@ -76,6 +76,18 @@ class BuildPanelTests(unittest.TestCase):
         self.assertGreaterEqual(build_panel.TEXT_X, build_panel.PADDING)
         self.assertLessEqual(build_panel.TEXT_X + grid_width, build_panel.PANEL_WIDTH - build_panel.PADDING + 1)
 
+    def test_artwork_colour_regions(self):
+        art = (ROOT / "art" / "dish_dark.txt").read_text(encoding="utf-8").splitlines()
+        rows = len(art)
+        cls = lambda r, c: build_panel.art_class(art[r][c], art[r], r, c, rows)
+        word_row = next(r for r, line in enumerate(art) if "█" in line)
+        self.assertEqual(cls(word_row, art[word_row].index("█")), "key")
+        fork_row = next(r for r, line in enumerate(art) if line.startswith(" | | | |"))
+        self.assertEqual(cls(fork_row, 1), "value")
+        rim_col = next(c for c in build_panel.PLATE_COLUMNS if art[fork_row][c] in "@%#*+=-:")
+        self.assertEqual(cls(fork_row, rim_col), "")
+        self.assertEqual(cls(0, art[0].index("(")), "dim")
+
     def test_panel_stays_narrow_enough_for_github(self):
         # GitHub's README column is ~846px; anything wider gets shrunk.
         self.assertLess(build_panel.PANEL_WIDTH, 846)
