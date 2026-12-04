@@ -88,6 +88,18 @@ class BuildPanelTests(unittest.TestCase):
         self.assertEqual(cls(fork_row, rim_col), "")
         self.assertEqual(cls(0, art[0].index("(")), "dim")
 
+    def test_chef_tag_sits_inside_the_plate_under_the_wordmark(self):
+        art = (ROOT / "art" / "dish_dark.txt").read_text(encoding="utf-8").splitlines()
+        tag_row = next(r for r, line in enumerate(art) if make_art.CHEF_TAG in line)
+        last_word_row = max(r for r, line in enumerate(art) if "█" in line)
+        self.assertGreater(tag_row, last_word_row)
+        start = art[tag_row].index(make_art.CHEF_TAG)
+        self.assertIn(start, build_panel.PLATE_COLUMNS)
+        self.assertIn(start + len(make_art.CHEF_TAG) - 1, build_panel.PLATE_COLUMNS)
+        cls = lambda c: build_panel.art_class(art[tag_row][c], art[tag_row], tag_row, c, len(art))
+        self.assertEqual(cls(start), "dim")
+        self.assertEqual(cls(start + len(make_art.CHEF)), "value")
+
     def test_panel_stays_narrow_enough_for_github(self):
         # GitHub's README column is ~846px; anything wider gets shrunk.
         self.assertLess(build_panel.PANEL_WIDTH, 846)
