@@ -267,6 +267,10 @@ def art_class(char: str, line: str, row: int, column: int, rows: int) -> str:
         if char in "~*{}.-" or (char == "'" and not any(c.isalpha() for c in line)):
             return "dim"
         return "value"
+    if make_art.CHEF_TAG in line:
+        start = line.index(make_art.CHEF_TAG)
+        if start <= column < start + len(make_art.CHEF_TAG):
+            return "dim" if column < start + len(make_art.CHEF) else "value"
     if char in WORDMARK_GLYPHS:
         return "key"
     if column not in PLATE_COLUMNS:

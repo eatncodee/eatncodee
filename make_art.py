@@ -51,6 +51,8 @@ CARD = [
     " '-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-' ",
 ]
 SIGN_OFF = "served hot, daily since 2025"
+CHEF = "chef @ "
+CHEF_TAG = CHEF + "trovex ai"
 FORK_GUTTER = 9
 
 
@@ -84,6 +86,10 @@ def plate(shades: str) -> tuple[list[str], int]:
         for j, ch in enumerate(line):
             if ch != " ":
                 grid[top + i][x0 + j] = ch
+    # Placed apart from the wordmark so the wordmark stays centred in the well.
+    x0 = int(cx) - len(CHEF_TAG) // 2
+    for j, ch in enumerate(CHEF_TAG):
+        grid[int(cy) + 10][x0 + j] = ch
     return ["".join(row).rstrip() for row in grid], width
 
 
