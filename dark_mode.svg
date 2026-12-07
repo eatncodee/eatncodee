@@ -52,7 +52,7 @@ text,tspan{white-space:pre}
 <text class="fg">
 <tspan x="60" y="595"><tspan class="fg">rudraksh@build </tspan><tspan class="muted">─────────────────────────────────────────────</tspan></tspan>
 <tspan x="60" y="613"><tspan class="muted">. </tspan><tspan class="key">OS</tspan><tspan class="muted">:</tspan><tspan class="muted"> ....................................... </tspan><tspan class="value">Linux, Windows</tspan></tspan>
-<tspan x="60" y="631"><tspan class="muted">. </tspan><tspan class="key">Uptime</tspan><tspan class="muted">:</tspan><tspan class="muted"> ........................ </tspan><tspan class="value">21 years, 2 months, 1 day</tspan></tspan>
+<tspan x="60" y="631"><tspan class="muted">. </tspan><tspan class="key">Uptime</tspan><tspan class="muted">:</tspan><tspan class="muted"> ....................... </tspan><tspan class="value">21 years, 2 months, 2 days</tspan></tspan>
 <tspan x="60" y="649"><tspan class="muted">. </tspan><tspan class="key">Role</tspan><tspan class="muted">:</tspan><tspan class="muted"> ............................................. </tspan><tspan class="value">AI SDE</tspan></tspan>
 <tspan x="60" y="667"><tspan class="muted">. </tspan><tspan class="key">Kernel</tspan><tspan class="muted">:</tspan><tspan class="muted"> .................. </tspan><tspan class="value">Backend engineering, Applied AI</tspan></tspan>
 <tspan x="60" y="685"><tspan class="muted">.</tspan></tspan>
