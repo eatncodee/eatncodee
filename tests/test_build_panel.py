@@ -153,15 +153,18 @@ class BuildPanelTests(unittest.TestCase):
         underlines = [el for el in root if el.tag.endswith("line")]
         linked = {key: (top, bottom) for top, bottom, key in bands if key}
         self.assertEqual(len(underlines), len(linked))
-        grid_end = build_panel.TEXT_X + build_panel.WIDTH * build_panel.FONT_SIZE * 0.6
+        char = build_panel.FONT_SIZE * 0.6
         for underline, (key, (top, bottom)) in zip(underlines, linked.items()):
             y = float(underline.get("y1"))
             self.assertTrue(top < y - 0.5 and y + 0.5 < bottom, key)
-            self.assertAlmostEqual(float(underline.get("x2")), grid_end, places=1)
-            value = next(v for _, groups in build_panel.SECTIONS for group in groups
-                         for k, v in group if k == key)
-            width = float(underline.get("x2")) - float(underline.get("x1"))
-            self.assertAlmostEqual(width, len(value) * build_panel.FONT_SIZE * 0.6, places=1)
+            if key in build_panel.NAME_LINKS:
+                first, length = len(". "), len(key)
+            else:
+                value = next(v for _, groups in build_panel.SECTIONS for group in groups
+                             for k, v in group if k == key)
+                first, length = build_panel.WIDTH - len(value), len(value)
+            self.assertAlmostEqual(float(underline.get("x1")), build_panel.TEXT_X + first * char, places=1, msg=key)
+            self.assertAlmostEqual(float(underline.get("x2")), build_panel.TEXT_X + (first + length) * char, places=1, msg=key)
 
     def test_readme_links_each_contact_strip(self):
         _, _, bands = self.bands()
