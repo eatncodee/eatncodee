@@ -146,6 +146,22 @@ class BuildPanelTests(unittest.TestCase):
         self.assertNotIn("█", svg)
         self.assertIn("█", build_panel.render_svg(style, art, SMALL, TODAY, bands[0][:2]))
 
+    def test_linked_values_are_underlined_inside_their_strips(self):
+        art, lines, bands = self.bands()
+        style = next(iter(build_panel.THEMES.values()))
+        root = ET.fromstring(build_panel.render_svg(style, art, SMALL, TODAY).split("\n", 1)[1])
+        underlines = [el for el in root if el.tag.endswith("line")]
+        linked = {key: (top, bottom) for top, bottom, key in bands if key}
+        self.assertEqual(len(underlines), len(linked))
+        grid_end = build_panel.TEXT_X + build_panel.WIDTH * build_panel.FONT_SIZE * 0.6
+        for underline, (key, (top, bottom)) in zip(underlines, linked.items()):
+            y = float(underline.get("y1"))
+            self.assertTrue(top < y - 0.5 and y + 0.5 < bottom, key)
+            self.assertAlmostEqual(float(underline.get("x2")), grid_end, places=1)
+            value = next(build_panel.row(k, v) for k, v in build_panel.SECTIONS[-1][1][0] if k == key)[-1][1]
+            width = float(underline.get("x2")) - float(underline.get("x1"))
+            self.assertAlmostEqual(width, len(value) * build_panel.FONT_SIZE * 0.6, places=1)
+
     def test_readme_links_each_contact_strip(self):
         _, _, bands = self.bands()
         readme = build_panel.render_readme(bands, "123")
