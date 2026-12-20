@@ -30,28 +30,15 @@ jobs:
           # org repos need a personal token with repo + read:org scopes.
           GH_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
           BIRTH_DATE: ${{ secrets.BIRTH_DATE }}
+          # Goes into the README image URLs (?v=) so GitHub's image cache refetches.
+          PANEL_VERSION: ${{ github.run_id }}
         run: python update_stats.py
 
-      - name: Publish a cache-busted profile panel
-        env:
-          RUN_ID: ${{ github.run_id }}
+      - name: Publish the profile panel
         run: |
-          cp dark_mode.svg "dark_mode-${RUN_ID}.svg"
-          cp light_mode.svg "light_mode-${RUN_ID}.svg"
-          python - <<'PYCODE'
-          from pathlib import Path
-          import os
-          import re
-          run_id = os.environ["RUN_ID"]
-          readme = Path("README.md")
-          text = readme.read_text()
-          text = re.sub(r"dark_mode-[^/\" ]+\.svg", f"dark_mode-{run_id}.svg", text)
-          text = re.sub(r"light_mode-[^/\" ]+\.svg", f"light_mode-{run_id}.svg", text)
-          readme.write_text(text)
-          PYCODE
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md dark_mode.svg light_mode.svg "dark_mode-${RUN_ID}.svg" "light_mode-${RUN_ID}.svg" stats_cache.json
+          git add README.md dark_mode.svg light_mode.svg strips stats_cache.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh profile stats"
             git push

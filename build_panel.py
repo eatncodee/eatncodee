@@ -136,6 +136,14 @@ SECTIONS: list[tuple[str | None, list[list[tuple[str, str | Callable[[date], str
     ]]),
 ]
 
+# GitHub shows the panel as an image, so links inside the SVG never fire. These
+# rows are cut into their own strips and README.md wraps each strip in a link.
+LINKS = {
+    "Email": "mailto:rudrakshgulati5@gmail.com",
+    "LinkedIn": "https://www.linkedin.com/in/rudraksh05",
+    "LeetCode": "https://leetcode.com/u/eat_n_code/",
+}
+
 STAT_IDS = (
     "repo_data", "contrib_data", "star_data", "commit_data",
     "follower_data", "starred_data", "following_data", "loc_data", "loc_add", "loc_del",
@@ -313,24 +321,81 @@ def render_art(art: list[str]) -> str:
     return f'<text class="fg" font-size="{ART_FONT_SIZE}">\n{spans}\n</text>'
 
 
-def render_svg(style: str, art: list[str], stats: dict[str, int], today: date) -> str:
+def render_svg(style: str, art: list[str], stats: dict[str, int], today: date,
+               crop: tuple[int, int] | None = None) -> str:
+    """Render the panel, or only the band of it between crop=(top, bottom)."""
     lines = build_lines(stats, today)
     text_top, height = layout(len(art), len(lines))
+    top, bottom = crop or (0, height)
     body = "\n".join(
         render_line(line, round(text_top + index * LINE_HEIGHT))
         for index, line in enumerate(lines) if line
     )
+    art_svg = f"{render_art(art)}\n" if top < PADDING + len(art) * ART_LINE_HEIGHT else ""
     return (
         "<?xml version='1.0' encoding='utf-8'?>\n"
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{PANEL_WIDTH}" height="{height}" '
-        f'viewBox="0 0 {PANEL_WIDTH} {height}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{PANEL_WIDTH}" height="{bottom - top}" '
+        f'viewBox="0 {top} {PANEL_WIDTH} {bottom - top}" '
         f"font-family=\"Consolas, 'Courier New', monospace\" font-size=\"{FONT_SIZE}\">\n"
         f"<style>\n{style}\ntext,tspan{{white-space:pre}}\n</style>\n"
         f'<rect class="bg" width="{PANEL_WIDTH}" height="{height}" rx="16" />\n'
-        f"{render_art(art)}\n"
+        f"{art_svg}"
         f'<text class="fg">\n{body}\n</text>\n'
         "</svg>\n"
     )
+
+
+# A text row's band runs from this far above its baseline to LINE_HEIGHT below
+# that, so consecutive linked rows share edges and the strips tile exactly.
+ROW_ASCENT = 13
+
+
+def link_key(line: Line) -> str | None:
+    text = "".join(segment[1] for segment in line)
+    return next((key for key in LINKS if text.startswith(f". {key}:")), None)
+
+
+def strips(art_rows: int, lines: list[Line]) -> list[tuple[int, int, str | None]]:
+    """Split the panel into (top, bottom, link key) bands that tile it exactly."""
+    text_top, height = layout(art_rows, len(lines))
+    cuts, bands = {0, height}, {}
+    for index, line in enumerate(lines):
+        key = link_key(line)
+        if key:
+            top = round(text_top + index * LINE_HEIGHT) - ROW_ASCENT
+            band = (top, top + LINE_HEIGHT)
+            cuts.update(band)
+            bands[band] = key
+    edges = sorted(cuts)
+    return [(top, bottom, bands.get((top, bottom))) for top, bottom in zip(edges, edges[1:])]
+
+
+STRIP_DIR = Path("strips")
+RAW_BASE = "https://raw.githubusercontent.com/eatncodee/eatncodee/main"
+README = Path("README.md")
+ALT = "Rudraksh Gulati — backend and AI engineer"
+
+
+def render_readme(bands: list[tuple[int, int, str | None]], version: str) -> str:
+    # align="left" floats each strip: inline images would leave a few pixels of
+    # line gap between strips, which shows as seams across the card.
+    parts = []
+    for number, (_, _, key) in enumerate(bands, 1):
+        dark, light = (f"{RAW_BASE}/{STRIP_DIR}/{path.stem}-{number}.svg?v={version}"
+                       for path in THEMES)
+        alt = key or (ALT if number == 1 else "")
+        picture = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{dark}">'
+                   f'<img align="left" width="100%" alt="{alt}" src="{light}"></picture>')
+        parts.append(f'<a href="{LINKS[key]}">{picture}</a>' if key else picture)
+    return "\n".join(parts) + "\n"
+
+
+def readme_version() -> str:
+    """The run that built the panel; the image URLs change with it to bust GitHub's image cache."""
+    if os.environ.get("PANEL_VERSION"):
+        return os.environ["PANEL_VERSION"]
+    match = re.search(r"\?v=(\w+)", README.read_text(encoding="utf-8")) if README.exists() else None
+    return match.group(1) if match else "0"
 
 
 def read_stats(svg: str) -> dict[str, int]:
@@ -349,11 +414,22 @@ def today_ist() -> date:
 
 def write_panels(stats: dict[str, int] | None = None, today: date | None = None) -> None:
     today = today or today_ist()
+    STRIP_DIR.mkdir(exist_ok=True)
+    bands = []
     for path, style in THEMES.items():
         current = path.read_text(encoding="utf-8")
         values = stats if stats is not None else read_stats(current)
         art = ART[path].read_text(encoding="utf-8").splitlines()
         path.write_text(render_svg(style, art, values, today), encoding="utf-8")
+        bands = strips(len(art), build_lines(values, today))
+        written = set()
+        for number, (top, bottom, _) in enumerate(bands, 1):
+            strip = STRIP_DIR / f"{path.stem}-{number}.svg"
+            strip.write_text(render_svg(style, art, values, today, (top, bottom)), encoding="utf-8")
+            written.add(strip)
+        for stale in set(STRIP_DIR.glob(f"{path.stem}-*.svg")) - written:
+            stale.unlink()
+    README.write_text(render_readme(bands, readme_version()), encoding="utf-8")
 
 
 if __name__ == "__main__":
