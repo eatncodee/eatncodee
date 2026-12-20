@@ -100,6 +100,14 @@ class BuildPanelTests(unittest.TestCase):
         self.assertEqual(cls(start), "dim")
         self.assertEqual(cls(start + len(make_art.CHEF)), "value")
 
+    def test_projects_section_sits_between_work_and_contact(self):
+        text = ["".join(s[1] for s in line) for line in build_panel.build_lines(SMALL, TODAY)]
+        headings = [t.split(" ─")[0] for t in text if t.startswith("- ")]
+        self.assertEqual(headings[:3], ["- Work", "- Projects", "- Contact"])
+        joined = "\n".join(text)
+        self.assertIn("Contextly", joined)
+        self.assertIn("Conversly", joined)
+
     def test_panel_stays_narrow_enough_for_github(self):
         # GitHub's README column is ~846px; anything wider gets shrunk.
         self.assertLess(build_panel.PANEL_WIDTH, 846)

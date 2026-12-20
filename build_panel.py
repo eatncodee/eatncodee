@@ -125,6 +125,10 @@ SECTIONS: list[tuple[str | None, list[list[tuple[str, str | Callable[[date], str
         ("Now", "Trovex AI"),
         ("Before", "GyanX · WittingAI · SHODH"),
     ]]),
+    ("Projects", [[
+        ("Contextly", "RAG that never makes things up"),
+        ("Conversly", "Talks back in real time, stops when you do"),
+    ]]),
     ("Contact", [[
         ("Email", "rudrakshgulati5@gmail.com"),
         ("LinkedIn", "rudraksh05"),
