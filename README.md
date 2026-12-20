@@ -1,6 +1,5 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/eatncodee/eatncodee/main/dark_mode-50612280698.svg">
-    <img alt="Rudraksh Gulati — backend and AI engineer" src="https://raw.githubusercontent.com/eatncodee/eatncodee/main/light_mode-50612280698.svg" width="100%">
-  </picture>
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/eatncodee/eatncodee/main/strips/dark_mode-1.svg?v=0"><img align="left" width="100%" alt="Rudraksh Gulati — backend and AI engineer" src="https://raw.githubusercontent.com/eatncodee/eatncodee/main/strips/light_mode-1.svg?v=0"></picture>
+<a href="mailto:rudrakshgulati5@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/eatncodee/eatncodee/main/strips/dark_mode-2.svg?v=0"><img align="left" width="100%" alt="Email" src="https://raw.githubusercontent.com/eatncodee/eatncodee/main/strips/light_mode-2.svg?v=0"></picture></a>
+<a href="https://www.linkedin.com/in/rudraksh05"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/eatncodee/eatncodee/main/strips/dark_mode-3.svg?v=0"><img align="left" width="100%" alt="LinkedIn" src="https://raw.githubusercontent.com/eatncodee/eatncodee/main/strips/light_mode-3.svg?v=0"></picture></a>
+<a href="https://leetcode.com/u/eat_n_code/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/eatncodee/eatncodee/main/strips/dark_mode-4.svg?v=0"><img align="left" width="100%" alt="LeetCode" src="https://raw.githubusercontent.com/eatncodee/eatncodee/main/strips/light_mode-4.svg?v=0"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/eatncodee/eatncodee/main/strips/dark_mode-5.svg?v=0"><img align="left" width="100%" alt="" src="https://raw.githubusercontent.com/eatncodee/eatncodee/main/strips/light_mode-5.svg?v=0"></picture>
