@@ -112,7 +112,7 @@ SECTIONS: list[tuple[str | None, list[list[tuple[str, str | Callable[[date], str
             ("Kernel", "Backend engineering, Applied AI"),
         ],
         [
-            ("Languages.Programming", "Python, TypeScript, JavaScript"),
+            ("Languages.Programming", "Python, TypeScript, C++"),
             ("Languages.Human", "English, Hindi, Punjabi"),
         ],
         [
