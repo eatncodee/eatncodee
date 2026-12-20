@@ -158,7 +158,8 @@ class BuildPanelTests(unittest.TestCase):
             y = float(underline.get("y1"))
             self.assertTrue(top < y - 0.5 and y + 0.5 < bottom, key)
             self.assertAlmostEqual(float(underline.get("x2")), grid_end, places=1)
-            value = next(build_panel.row(k, v) for k, v in build_panel.SECTIONS[-1][1][0] if k == key)[-1][1]
+            value = next(v for _, groups in build_panel.SECTIONS for group in groups
+                         for k, v in group if k == key)
             width = float(underline.get("x2")) - float(underline.get("x1"))
             self.assertAlmostEqual(width, len(value) * build_panel.FONT_SIZE * 0.6, places=1)
 
