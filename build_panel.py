@@ -51,11 +51,11 @@ ART_X = PADDING + round((CONTENT_WIDTH - ART_COLUMNS * ART_FONT_SIZE * 0.6) / 2)
 THEMES = {
     Path("dark_mode.svg"): (
         ".bg{fill:#161b22}.fg{fill:#c9d1d9}.key{fill:#ffa657}.value{fill:#a5d6ff}"
-        ".muted{fill:#616e7f}.plus{fill:#3fb950}.minus{fill:#f85149}.dim{fill:#7d8590}"
+        ".muted{fill:#616e7f}.plus{fill:#3fb950}.minus{fill:#f85149}.dim{fill:#7d8590}.link{stroke:#a5d6ff}"
     ),
     Path("light_mode.svg"): (
         ".bg{fill:#f6f8fa}.fg{fill:#24292f}.key{fill:#953800}.value{fill:#0a3069}"
-        ".muted{fill:#c2cfde}.plus{fill:#1a7f37}.minus{fill:#cf222e}.dim{fill:#8c959f}"
+        ".muted{fill:#c2cfde}.plus{fill:#1a7f37}.minus{fill:#cf222e}.dim{fill:#8c959f}.link{stroke:#0a3069}"
     ),
 }
 ART = {
@@ -337,10 +337,12 @@ def render_svg(style: str, art: list[str], stats: dict[str, int], today: date,
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{PANEL_WIDTH}" height="{bottom - top}" '
         f'viewBox="0 {top} {PANEL_WIDTH} {bottom - top}" '
         f"font-family=\"Consolas, 'Courier New', monospace\" font-size=\"{FONT_SIZE}\">\n"
-        f"<style>\n{style}\ntext,tspan{{white-space:pre}}\n</style>\n"
+        f"<style>\n{style}\ntext,tspan{{white-space:pre}}"
+        f".link{{stroke-width:1;stroke-dasharray:2 2;opacity:.6}}\n</style>\n"
         f'<rect class="bg" width="{PANEL_WIDTH}" height="{height}" rx="16" />\n'
         f"{art_svg}"
         f'<text class="fg">\n{body}\n</text>\n'
+        f"{link_underlines(lines, text_top)}"
         "</svg>\n"
     )
 
@@ -353,6 +355,24 @@ ROW_ASCENT = 13
 def link_key(line: Line) -> str | None:
     text = "".join(segment[1] for segment in line)
     return next((key for key in LINKS if text.startswith(f". {key}:")), None)
+
+
+# Below the baseline: under the value's glyphs, but inside the row's strip,
+# which ends LINE_HEIGHT - ROW_ASCENT (5px) below the baseline.
+LINK_UNDERLINE_OFFSET = 4
+
+
+def link_underlines(lines: list[Line], text_top: float) -> str:
+    """Dotted underlines that mark the linked rows' values as clickable."""
+    char_width = FONT_SIZE * 0.6
+    underlines = []
+    for index, line in enumerate(lines):
+        if link_key(line):
+            y = round(text_top + index * LINE_HEIGHT) + LINK_UNDERLINE_OFFSET
+            start = TEXT_X + (WIDTH - len(line[-1][1])) * char_width
+            end = TEXT_X + WIDTH * char_width
+            underlines.append(f'<line class="link" x1="{start:.1f}" y1="{y}" x2="{end:.1f}" y2="{y}" />\n')
+    return "".join(underlines)
 
 
 def strips(art_rows: int, lines: list[Line]) -> list[tuple[int, int, str | None]]:
