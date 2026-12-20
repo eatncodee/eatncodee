@@ -109,7 +109,7 @@ SECTIONS: list[tuple[str | None, list[list[tuple[str, str | Callable[[date], str
             ("OS", "Linux, Windows"),
             ("Uptime", uptime),
             ("Role", "AI SDE"),
-            ("Kernel", "Backend engineering, Applied AI"),
+            ("Kernel", "Applied AI, Backend Engineering, System Design"),
         ],
         [
             ("Languages.Programming", "Python, TypeScript, C++"),
