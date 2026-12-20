@@ -51,11 +51,11 @@ ART_X = PADDING + round((CONTENT_WIDTH - ART_COLUMNS * ART_FONT_SIZE * 0.6) / 2)
 THEMES = {
     Path("dark_mode.svg"): (
         ".bg{fill:#161b22}.fg{fill:#c9d1d9}.key{fill:#ffa657}.value{fill:#a5d6ff}"
-        ".muted{fill:#616e7f}.plus{fill:#3fb950}.minus{fill:#f85149}.dim{fill:#7d8590}.link{stroke:#a5d6ff}"
+        ".muted{fill:#616e7f}.plus{fill:#3fb950}.minus{fill:#f85149}.dim{fill:#7d8590}.link{stroke:#a5d6ff}.name{stroke:#ffa657}"
     ),
     Path("light_mode.svg"): (
         ".bg{fill:#f6f8fa}.fg{fill:#24292f}.key{fill:#953800}.value{fill:#0a3069}"
-        ".muted{fill:#c2cfde}.plus{fill:#1a7f37}.minus{fill:#cf222e}.dim{fill:#8c959f}.link{stroke:#0a3069}"
+        ".muted{fill:#c2cfde}.plus{fill:#1a7f37}.minus{fill:#cf222e}.dim{fill:#8c959f}.link{stroke:#0a3069}.name{stroke:#953800}"
     ),
 }
 ART = {
@@ -146,6 +146,8 @@ LINKS = {
     "LinkedIn": "https://www.linkedin.com/in/rudraksh05",
     "LeetCode": "https://leetcode.com/u/eat_n_code/",
 }
+# These rows are underlined under their name rather than their value.
+NAME_LINKS = {"Contextly", "Conversly"}
 
 STAT_IDS = (
     "repo_data", "contrib_data", "star_data", "commit_data",
@@ -366,15 +368,20 @@ LINK_UNDERLINE_OFFSET = 4
 
 
 def link_underlines(lines: list[Line], text_top: float) -> str:
-    """Dotted underlines that mark the linked rows' values as clickable."""
+    """Dotted underlines that mark the linked rows as clickable."""
     char_width = FONT_SIZE * 0.6
     underlines = []
     for index, line in enumerate(lines):
-        if link_key(line):
+        key = link_key(line)
+        if key:
             y = round(text_top + index * LINE_HEIGHT) + LINK_UNDERLINE_OFFSET
-            start = TEXT_X + (WIDTH - len(line[-1][1])) * char_width
-            end = TEXT_X + WIDTH * char_width
-            underlines.append(f'<line class="link" x1="{start:.1f}" y1="{y}" x2="{end:.1f}" y2="{y}" />\n')
+            if key in NAME_LINKS:
+                first, length, cls = len(". "), len(key), "link name"
+            else:
+                first, length, cls = WIDTH - len(line[-1][1]), len(line[-1][1]), "link"
+            start = TEXT_X + first * char_width
+            end = start + length * char_width
+            underlines.append(f'<line class="{cls}" x1="{start:.1f}" y1="{y}" x2="{end:.1f}" y2="{y}" />\n')
     return "".join(underlines)
 
 

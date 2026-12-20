@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="624" height="36" viewBox="0 942 624 36" font-family="Consolas, 'Courier New', monospace" font-size="14">
 <style>
-.bg{fill:#161b22}.fg{fill:#c9d1d9}.key{fill:#ffa657}.value{fill:#a5d6ff}.muted{fill:#616e7f}.plus{fill:#3fb950}.minus{fill:#f85149}.dim{fill:#7d8590}.link{stroke:#a5d6ff}
+.bg{fill:#161b22}.fg{fill:#c9d1d9}.key{fill:#ffa657}.value{fill:#a5d6ff}.muted{fill:#616e7f}.plus{fill:#3fb950}.minus{fill:#f85149}.dim{fill:#7d8590}.link{stroke:#a5d6ff}.name{stroke:#ffa657}
 text,tspan{white-space:pre}.link{stroke-width:1;stroke-dasharray:2 2;opacity:.6}
 </style>
 <rect class="bg" width="624" height="1213" rx="16" />
@@ -36,8 +36,8 @@ text,tspan{white-space:pre}.link{stroke-width:1;stroke-dasharray:2 2;opacity:.6}
 <tspan x="60" y="1171"><tspan class="fg">- LeetCode </tspan><tspan class="muted">─────────────────────────────────────────────────</tspan></tspan>
 <tspan x="60" y="1189"><tspan class="muted">. </tspan><tspan class="key">Solved</tspan><tspan class="muted">:</tspan><tspan class="muted"> ............ </tspan><tspan class="value" id="lc_all">543</tspan><tspan class="muted"> (</tspan><tspan class="key">Easy</tspan><tspan class="muted"> </tspan><tspan class="value" id="lc_easy">198</tspan><tspan class="muted"> · </tspan><tspan class="key">Medium</tspan><tspan class="muted"> </tspan><tspan class="value" id="lc_medium">317</tspan><tspan class="muted"> · </tspan><tspan class="key">Hard</tspan><tspan class="muted"> </tspan><tspan class="value" id="lc_hard">28</tspan><tspan class="muted">)</tspan></tspan>
 </text>
-<line class="link" x1="312.0" y1="923" x2="564.0" y2="923" />
-<line class="link" x1="211.2" y1="941" x2="564.0" y2="941" />
+<line class="link name" x1="76.8" y1="923" x2="152.4" y2="923" />
+<line class="link name" x1="76.8" y1="941" x2="152.4" y2="941" />
 <line class="link" x1="354.0" y1="995" x2="564.0" y2="995" />
 <line class="link" x1="480.0" y1="1013" x2="564.0" y2="1013" />
 <line class="link" x1="480.0" y1="1031" x2="564.0" y2="1031" />
