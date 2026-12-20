@@ -108,6 +108,63 @@ class BuildPanelTests(unittest.TestCase):
         self.assertIn("Contextly", joined)
         self.assertIn("Conversly", joined)
 
+    def bands(self):
+        art = (ROOT / "art" / "dish_dark.txt").read_text(encoding="utf-8").splitlines()
+        lines = build_panel.build_lines(SMALL, TODAY)
+        return art, lines, build_panel.strips(len(art), lines)
+
+    def test_strips_tile_the_whole_panel(self):
+        art, lines, bands = self.bands()
+        _, height = build_panel.layout(len(art), len(lines))
+        self.assertEqual(bands[0][0], 0)
+        self.assertEqual(bands[-1][1], height)
+        for (_, bottom, _), (top, _, _) in zip(bands, bands[1:]):
+            self.assertEqual(bottom, top)
+
+    def test_each_link_gets_the_strip_holding_its_row(self):
+        art, lines, bands = self.bands()
+        text_top, _ = build_panel.layout(len(art), len(lines))
+        linked = {key: (top, bottom) for top, bottom, key in bands if key}
+        self.assertEqual(set(linked), set(build_panel.LINKS))
+        for index, line in enumerate(lines):
+            key = build_panel.link_key(line)
+            if key:
+                baseline = round(text_top + index * build_panel.LINE_HEIGHT)
+                top, bottom = linked[key]
+                # The whole glyph box (descenders included) stays inside its strip.
+                self.assertLessEqual(top, baseline - build_panel.FONT_SIZE + 1)
+                self.assertGreaterEqual(bottom, baseline + 4)
+
+    def test_cropped_strip_is_valid_and_skips_the_art_below_it(self):
+        art, lines, bands = self.bands()
+        style = next(iter(build_panel.THEMES.values()))
+        top, bottom, _ = bands[1]
+        svg = build_panel.render_svg(style, art, SMALL, TODAY, (top, bottom))
+        root = ET.fromstring(svg.split("\n", 1)[1])
+        self.assertEqual(root.get("viewBox"), f"0 {top} {build_panel.PANEL_WIDTH} {bottom - top}")
+        self.assertNotIn("█", svg)
+        self.assertIn("█", build_panel.render_svg(style, art, SMALL, TODAY, bands[0][:2]))
+
+    def test_readme_links_each_contact_strip(self):
+        _, _, bands = self.bands()
+        readme = build_panel.render_readme(bands, "123")
+        for number, (_, _, key) in enumerate(bands, 1):
+            line = readme.splitlines()[number - 1]
+            self.assertIn(f"strips/dark_mode-{number}.svg?v=123", line)
+            self.assertIn(f"strips/light_mode-{number}.svg?v=123", line)
+            self.assertIn('align="left"', line)
+            if key:
+                self.assertTrue(line.startswith(f'<a href="{build_panel.LINKS[key]}">'))
+            else:
+                self.assertNotIn("<a ", line)
+
+    def test_readme_version_prefers_the_run_id(self):
+        os.environ["PANEL_VERSION"] = "987"
+        try:
+            self.assertEqual(build_panel.readme_version(), "987")
+        finally:
+            del os.environ["PANEL_VERSION"]
+
     def test_panel_stays_narrow_enough_for_github(self):
         # GitHub's README column is ~846px; anything wider gets shrunk.
         self.assertLess(build_panel.PANEL_WIDTH, 846)
