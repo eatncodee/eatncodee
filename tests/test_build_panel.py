@@ -1,6 +1,7 @@
 import os
 import sys
 import unittest
+from unittest import mock
 import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
@@ -159,11 +160,14 @@ class BuildPanelTests(unittest.TestCase):
                 self.assertNotIn("<a ", line)
 
     def test_readme_version_prefers_the_run_id(self):
-        os.environ["PANEL_VERSION"] = "987"
-        try:
+        with mock.patch.dict(os.environ, {"PANEL_VERSION": "987"}):
             self.assertEqual(build_panel.readme_version(), "987")
-        finally:
-            del os.environ["PANEL_VERSION"]
+
+    def test_both_themes_cut_into_the_same_strips(self):
+        # README.md links strips by number for both themes, so the cuts must match.
+        heights = {len((ROOT / path).read_text(encoding="utf-8").splitlines())
+                   for path in build_panel.ART.values()}
+        self.assertEqual(len(heights), 1)
 
     def test_panel_stays_narrow_enough_for_github(self):
         # GitHub's README column is ~846px; anything wider gets shrunk.
