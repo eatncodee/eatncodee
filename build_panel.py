@@ -138,7 +138,9 @@ SECTIONS: list[tuple[str | None, list[list[tuple[str, str | Callable[[date], str
 
 # GitHub shows the panel as an image, so links inside the SVG never fire. These
 # rows are cut into their own strips and README.md wraps each strip in a link.
+# Conversly is left out on purpose: its repo is private, so a link would 404.
 LINKS = {
+    "Contextly": "https://github.com/eatncodee/Contextly",
     "Email": "mailto:rudrakshgulati5@gmail.com",
     "LinkedIn": "https://www.linkedin.com/in/rudraksh05",
     "LeetCode": "https://leetcode.com/u/eat_n_code/",
