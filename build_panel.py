@@ -140,8 +140,7 @@ SECTIONS: list[tuple[str | None, list[list[tuple[str, str | Callable[[date], str
 # rows are cut into their own strips and README.md wraps each strip in a link.
 LINKS = {
     "Contextly": "https://github.com/eatncodee/Contextly",
-    # Private repo: visitors get a 404 until it is made public. Linked by choice.
-    "Conversly": "https://github.com/eatncodee/Conversly",
+    "Conversly": "https://github.com/eatncodee/conversly-showcase",
     "Email": "mailto:rudrakshgulati5@gmail.com",
     "LinkedIn": "https://www.linkedin.com/in/rudraksh05",
     "LeetCode": "https://leetcode.com/u/eat_n_code/",
